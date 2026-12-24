@@ -637,6 +637,31 @@ top cells; the identities below are positive.
   narrow class number 1.  For D = 49: a(2), a(3), a(7), a(13) = 0, 0, 1, 3.  The other 32
   fields tried were skipped because the search box of a thin cone was too large; they are
   not counted as passed.
+* **PROVED** (tail of the cone weights; corollary supplied by the user, checked here).  Write
+  w_P = vol(C_P)/|Aut(P)/{+-1}| and V = sum of the w_P (K real quadratic).  For every B >= 0,
+      (1/V) sum over the classes of (w_P - B)_+  <=  2 pi^2 e^(-2B/A),   A = 676 pi^2.
+  *Proof.*  In the proof of n_2(K) >= zeta_K(-1) Reg_K/250, for every theta <= sqrt 2 the good
+  part of C_P has volume <= 676 pi^2 log kappa <= A log(2 sqrt(2)/theta), and the bad set
+  has volume <= (pi^2/4) theta^2 V in the quotient.  With theta = 2 sqrt(2) e^(-B/A) the good
+  part of each cone is <= B, so (w_P - B)_+ is at most the weighted bad part of C_P; sum over
+  the classes.  (For B < A log 2 the right side exceeds 1 and there is nothing to prove.)  []
+  So cones much larger than A carry an exponentially small share of the mass, uniformly in
+  K: cones of volume of the order of the regulator exist but cannot dominate the mean.
+  Since V/n_2 <= 2000 pi^2 (lower bound) the same holds per class,
+  (1/n_2) sum (w_P - B)_+ <= 4000 pi^4 e^(-2B/A): the weights w_P of a uniformly chosen
+  class are uniformly integrable over all K, with uniformly bounded exponential moments
+  E[e^(s w)] for s < 2/A.
+* **PROVED** (reduction of the ratio conjecture).  If, along a sequence of fields, the
+  distribution of w_P for a uniformly chosen class converges weakly, then
+  n_2(K)/(zeta_K(-1) Reg_K) = 8 pi^2/(mean of w_P) converges, to 8 pi^2 over the mean of the
+  limit law, which is finite (uniform integrability) and positive (the means are
+  >= 8 pi^2/C by the upper bound).  So the **CONJECTURE** that the ratio has a limit follows
+  from weak convergence of the cone-weight distributions; the limit law is not identified.
+* **Data** (same Monte Carlo volumes; numerical).  The proved tail bound is far from the
+  truth at the scale of the census: it is below 1 only for B > (A/2) log(2 pi^2), about
+  9950, while the largest cone has volume 69.  Observed, for the 19 fields with D > 200:
+  (1/V) sum (w_P - B)_+ is at most 0.216, 0.112, 0.029, 0.0016, 0 for B = 5, 10, 20, 40, 60;
+  cones with w_P > 20 carry at most 13% of the mass and cones with w_P > 40 at most 1.4%.
 * **Literature** (search of 24 December 2026: web search and arXiv, statements read in the
   arXiv sources; MathSciNet and zbMATH were not available, so this is not exhaustive).  No
   source was found that states the two-sided bound N_n(K) comparable to
