@@ -567,10 +567,12 @@ top cells; the identities below are positive.
   vol(GL_n(O) \ X~) = e_n (2/n)^(m-1) sqrt(m) Reg_K vol(SL_n(O) \ (SL_n(R)/SO(n))^m), with
   e_n = 1/2 for n even and 1 for n odd.  (n = m = 2: (1/2) sqrt(2) Reg * 8 pi^2 zeta_K(-1),
   which is 8 pi^2 zeta_K(-1) Reg for dt = sqrt(2) times the Euclidean measure.)
-* **Consequence** [REF?: covolume formula].  vol(SL_n(O) \ (SL_n(R)/SO(n))^m) =
-  C(n, m) D^((n^2-1)/2) zeta_K(2) zeta_K(3) ... zeta_K(n) (Siegel; Tamagawa number 1 for
-  SL_n; exact statement not checked against a source, consistent with
-  8 pi^2 zeta_K(-1) = (2/pi^2) D^(3/2) zeta_K(2) for n = m = 2).  With it,
+* **Consequence** (covolume formula).  vol(SL_n(O) \ (SL_n(R)/SO(n))^m) =
+  C(n, m) D^((n^2-1)/2) zeta_K(2) zeta_K(3) ... zeta_K(n): Prasad's volume formula
+  (*Volumes of S-arithmetic quotients of semi-simple groups*, Theorem 3.7), in the form
+  quoted by Emery, arXiv:1504.01912, proof of Proposition 3.5 (checked there; Prasad's text
+  itself not checked); consistent with 8 pi^2 zeta_K(-1) = (2/pi^2) D^(3/2) zeta_K(2) for
+  n = m = 2.  With it,
   N_n(K) >> D^((n^2-1)/2) Reg_K zeta_K(2) ... zeta_K(n) >= D^((n^2-1)/2) Reg_K, the implied
   constant depending only on n and m.  This is the true order (upper bound below).
 * **Numerical check** of steps (1)-(3) outside rank 2 over quadratic fields: only K = Q,
@@ -602,7 +604,7 @@ top cells; the identities below are positive.
   cubic fields) and the upper half of the regulator sandwich.
 * **PROVED** (order of magnitude; citations as above).  For n >= 2 and K totally real of
   degree m:  c(n, m) vol <= N_n(K) <= C(n, m) vol, vol = vol(GL_n(O_K) \ X~), which is
-  D^((n^2-1)/2) Reg_K zeta_K(2) ... zeta_K(n) up to constants [REF?: covolume formula].  In
+  D^((n^2-1)/2) Reg_K zeta_K(2) ... zeta_K(n) up to constants (Prasad's formula, above).  In
   particular the rank-2 volume law of section 3 holds:
   zeta_K(-1) Reg_K / 250 <= n_2(K) <= C zeta_K(-1) Reg_K for every real quadratic field,
   with an absolute C that has not been computed (the census has n_2/(zeta_K(-1) Reg_K)
@@ -635,6 +637,41 @@ top cells; the identities below are positive.
   narrow class number 1.  For D = 49: a(2), a(3), a(7), a(13) = 0, 0, 1, 3.  The other 32
   fields tried were skipped because the search box of a thin cone was too large; they are
   not counted as passed.
+* **Literature** (search of 24 December 2026: web search and arXiv, statements read in the
+  arXiv sources; MathSciNet and zbMATH were not available, so this is not exhaustive).  No
+  source was found that states the two-sided bound N_n(K) comparable to
+  vol(GL_n(O_K) \ X~), the lower bound n_2(K) >> zeta_K(-1) Reg_K, or the use of Siegel's
+  mean value theorem for counting perfect forms.  What exists:
+  - Lower bounds by volume: Scheckelhoff--Thalagoda--Yasaki, *Perfect forms over imaginary
+    quadratic fields* (arXiv:2105.00593), Theorem 4.7: N_perf(F) >=
+    |Delta|^(3/2) zeta_F(2)/(360 pi^2 Lambda(pi/3)), by dividing vol(GL_2(O_F) \ H^3) by the
+    largest volume of a Voronoi polytope (an ideal polytope with at most 12 vertices).  This
+    is the argument of the user-supplied note in the case with one place, where the cones
+    have bounded volume; with several places the cones are unbounded in the unit directions,
+    which is what the fibre bound and the mean value argument above deal with.
+  - Upper bounds, general number fields: Soule (J. reine angew. Math. 517 (1999)),
+    Bayer-Fluckiger--Emery--Houriet (arXiv:1406.5953; in the form of Houriet's thesis quoted
+    by de la Torre Duran: e^(O(n^4 d^4 log n log d)) |D|^(O(n^4 d^3 log n))), and
+    A. de la Torre Duran, *Perfect forms and torsion bounds in algebraic K-theory over
+    totally real and CM fields* (arXiv:2611.06300, November 2026), Theorem 4.1 and Remark
+    4.2: p_{F,n} <= e^(O(n^2 d (log n + log d))) |D_F|^beta with beta <= 4n(n+1), by van
+    Woerden's volumetric method (arXiv:1901.04807).  The upper bound above has the sharp
+    discriminant exponent ((n^2-1)/2, times Reg_K) but a constant C(n, m) that is not
+    explicit in a useful way; theirs is explicit in n and d and covers CM fields.  The two
+    are not comparable.
+  - Complexity linear in the volume: Gelander's theorem, as used by Emery (arXiv:1504.01912,
+    Theorem 3.2: a noncompact arithmetic quotient is homotopy equivalent to a simplicial
+    complex with at most alpha vol simplices, constants not explicit), is the same principle
+    as the upper bound above, for a different complex; it does not count perfect forms.
+  - The covolume with the regulator: W. Huang, *Admissible decomposition and Bloch groups of
+    CM fields* (arXiv:2507.05792), Theorem 13: vol(GL_2(O_F) \ X) =
+    2^(1-r) r pi^r R_F |zeta_F^*(-1)| for a CM field with r complex places,
+    X = (H^3)^r x R^(r-1), obtained from the Voronoi decomposition.  This is the CM analogue
+    of the binary volume identity above (same mechanism: scalar units translate the
+    logarithmic fibres), so the identity itself should not be presented as new in kind; the
+    totally real case with H^2 factors was not found.
+  - Unary forms: Porter--Mendelsohn (arXiv:2208.03304) bound the number of perfect unary
+    forms by the discriminant and the regulator (compared with the census in section 8).
 * Rank n over Q (context, nothing computed here).  The same argument gives
   vol(GL_n(Z) \ Sym_n^+(R)/R_{>0}) = sum vol(C_P)/|Aut(P)/{+-1}| over the perfect forms; for
   counting, Moshchevitin (arXiv:2607.04239, Theorem 1, verified in the source) proves the
