@@ -25,7 +25,7 @@ import time
 from fractions import Fraction
 
 from . import linalg, polyface, qfmin, walk
-from .pari import pari
+from .pari import pari, matrix
 
 
 class BinaryError(ArithmeticError):
@@ -125,7 +125,7 @@ class BinaryForms:
         Gs = [self.gram(self.scaled(t, A)) for t in self.theta_pows]
         den = linalg.common_denominator([x for G in Gs for r in G for x in r])
         n = self.n
-        return [pari.matrix(n, n, [int(x * den) for r in G for x in r]) for G in Gs], den
+        return [matrix(n, n, [int(x * den) for r in G for x in r]) for G in Gs], den
 
 
 class BinaryPerfectForm:
@@ -205,8 +205,8 @@ class BinaryVoronoi:
                 n = B.n
                 g = [[int(g[i, k]) for k in range(n)] for i in range(n)]
                 for F, G in zip(forms, P.forms):
-                    if pari.matrix(n, n, [x for r in g for x in r]).mattranspose() * G * \
-                            pari.matrix(n, n, [x for r in g for x in r]) != F:
+                    if matrix(n, n, [x for r in g for x in r]).mattranspose() * G * \
+                            matrix(n, n, [x for r in g for x in r]) != F:
                         raise BinaryError('qfisom returned a non-isometry')
                 return j, g
         P = BinaryPerfectForm(B, A, S)
