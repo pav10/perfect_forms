@@ -608,9 +608,9 @@ top cells; the identities below are positive.
   particular the rank-2 volume law of section 3 holds:
   zeta_K(-1) Reg_K / 250 <= n_2(K) <= C zeta_K(-1) Reg_K for every real quadratic field,
   with an absolute C that has not been computed (the census has n_2/(zeta_K(-1) Reg_K)
-  between 13.7 (D = 12) and 125 (D = 5), and between 30.2 and 35.7 for D > 200).  **CONJECTURE** (new, from
-  the data): n_2(K)/(zeta_K(-1) Reg_K) tends to a limit near 33 as D grows; equivalently the
-  mean weighted cone volume tends to about 2.4.
+  between 13.7 (D = 12) and 125 (D = 5), and between 30.2 and 35.7 for D > 200).  The ratio
+  n_2(K)/(zeta_K(-1) Reg_K) has a limit (PROVED below, "equidistribution"; a conjecture
+  when this paragraph was written); the limit is about 35.7 (numerical).
 * **Data** (same file; volumes to about 2%).  Cone volumes over the whole census: median
   1.65, 99% quantile 19.3, maximum 69.3 (d = 83, a cone with 12 cusps and 12 minimal vectors,
   i.e. of D_4 type); 72% of the cones are simplicial with 6 distinct cusps (mean volume
@@ -655,13 +655,130 @@ top cells; the identities below are positive.
   distribution of w_P for a uniformly chosen class converges weakly, then
   n_2(K)/(zeta_K(-1) Reg_K) = 8 pi^2/(mean of w_P) converges, to 8 pi^2 over the mean of the
   limit law, which is finite (uniform integrability) and positive (the means are
-  >= 8 pi^2/C by the upper bound).  So the **CONJECTURE** that the ratio has a limit follows
-  from weak convergence of the cone-weight distributions; the limit law is not identified.
+  >= 8 pi^2/C by the upper bound).  Weak convergence is proved in the next items, which
+  also give the limit of the ratio directly.
 * **Data** (same Monte Carlo volumes; numerical).  The proved tail bound is far from the
   truth at the scale of the census: it is below 1 only for B > (A/2) log(2 pi^2), about
   9950, while the largest cone has volume 69.  Observed, for the 19 fields with D > 200:
   (1/V) sum (w_P - B)_+ is at most 0.216, 0.112, 0.029, 0.0016, 0 for B = 5, 10, 20, 40, 60;
   cones with w_P > 20 carry at most 13% of the mass and cones with w_P > 40 at most 1.4%.
+* **Setting for the limit** (K real quadratic).  Let X_4 be the space of lattices of
+  covolume 1 in R^4 = R^2 + R^2, m its invariant probability measure, T the 6-dimensional
+  space of block forms P = P_1 + P_2 and, for a lattice L,
+  R(L) = {P in T : P[x] >= 1 for all x in L \ 0}.  A point Q of the quotient
+  GL_2(O_K) \ X~ gives a lattice L(Q) = g O_K^2 (Q = g^T g, rescaled to covolume 1), well
+  defined up to O(2) x O(2); the perfect forms are the vertices of R(L(Q)), transported by
+  g, and their cones are the cones of the block rank one forms of the minimal vectors.  Let
+  mu_K be the image on X_4 of the normalised invariant measure of the quotient: it is the
+  invariant probability measure of the closed orbit H L_K, L_K = O_K^2 rescaled,
+  H = {(g_1, g_2) in GL_2(R)^2 : |det g_1 det g_2| = 1}.  Everything in this section
+  (cones, weights, numbers of perfect forms in a ball) is a function of L(Q) alone.
+* **PROVED** (equidistribution; given the cited theorems, proof in outline, not yet written
+  in full or read by a second person).  mu_K converges weakly to m as D_K -> infinity: the
+  lattices of the binary forms over O_K become equidistributed among all lattices of R^4.
+  *Proof.*  (i) *No escape of mass.*  By the mean value bound used for the lower bound,
+  mu_K{L : min L < theta} <= (pi^2/4) theta^2 for all K, so every weak limit nu of the
+  mu_K is a probability measure (Mahler).  (ii) *Decomposition.*  H' = SL_2(R)^2 is normal
+  in H and mu_K is the average, over the compact group H/(H' Stab), of the invariant
+  probability measures mu_{K,c} of the closed orbits H' c L_K = SL_2(R)^2/SL_2(O_K); each is
+  ergodic for a unipotent one-parameter subgroup (Moore; SL_2(O_K) is irreducible).  The
+  group A = {a_t = (e^t, e^t, e^-t, e^-t)} is in H, commutes with H' and permutes the
+  mu_{K,c}.  Let Theta_K be the law of mu_{K,c} for c uniform: an A-invariant probability
+  measure on the compact space P(X_4 + infinity).  Take a limit Theta of the Theta_K, so
+  nu = integral of mu dTheta(mu); by (i), Theta-almost every mu has no mass at infinity, and
+  every mu in the support of Theta is a limit of measures mu_{K_i,c_i} with D_{K_i} ->
+  infinity.  (iii) *Rigidity.*  By the theorem of Mozes--Shah (Ergodic Theory Dynam.
+  Systems 15 (1995); used in the form of Gorodnik--Oh, arXiv:0803.1996, Theorem 6.2 and
+  Corollary 6.4, read there; the original was not available) such a mu is the invariant
+  measure of a closed orbit F x of a closed group F containing H', and
+  supp mu_{K_i,c_i} is contained in supp(mu) z_i for large i, with z_i -> e.  As an
+  H'-module sl_4 = h' + a + n^+ + n^-, with n^+ and n^- irreducible and isomorphic (blocks
+  off the diagonal), so the Lie algebra of F is one of: h', h' + a; h' + n^+ or h' + n^-;
+  sp(omega_1 + c omega_2) for some c != 0 (omega_i the area form of the i-th R^2); sl_4
+  (h' + a + n^+- is not unimodular).  (iv) *Excluding the small groups.*  Lie F = h' or
+  h' + a: the containment of supports forces z_i to normalise H' and the 6-dimensional
+  orbit H' c_i L_{K_i} to be a translate of one closed H'-orbit in supp mu, so
+  vol(SL_2(R)^2/SL_2(O_{K_i})) = 8 pi^2 zeta_{K_i}(-1) (a constant) would be constant:
+  impossible.  For the two other families use that Theta is A-invariant and finite, so
+  Theta-almost every mu is recurrent under a_t in both time directions (Poincare).
+  Lie F = h' + n^+: F is defined over Q for the rational structure of the lattice x, so
+  x meets R^2 + 0 (the fixed space of the unipotent radical) in a lattice, of the same area
+  v for all points of supp mu; a_t multiplies v by e^(2t), so for t -> -infinity the
+  lattices in supp(a_t mu) have a vector of length -> 0 and a_t mu leaves every compact
+  set: not recurrent (same for n^-).  Lie F = sp(omega_1 + c omega_2): a_t mu is invariant
+  under Sp(omega_1 + c e^(4t) omega_2) (up to the sign convention), and these groups
+  converge to a group containing the unipotent group N^+ or N^-; a recurrent mu is then
+  invariant under Sp(omega_1 + c omega_2) and N^+-, which generate SL_4(R), so mu = m.
+  Hence Theta is the point mass at m and nu = m.  []
+  Remark: the special lattices matter.  For two values of c per period the orbit
+  H' c L_K lies in a closed orbit of Sp_4(R) of bounded volume (the form
+  Tr(det(v, w)/sqrt D) is unimodular on O_K^2: the Hilbert modular surface as a Humbert
+  surface in the Siegel threefold).  These orbits do not equidistribute in X_4; the average
+  over the unit direction, of length about Reg_K, is what removes them.
+* **PROVED** (almost every lattice is generic; the classification of perfect quaternary
+  forms is cited [REF?: Korkine--Zolotareff 1877, forms A_4 and D_4]).  For m-almost every
+  L every vertex of R(L) is simple: exactly 6 pairs of minimal vectors, with independent
+  block rank one forms.  *Proof.*  If a vertex P of R(L), L = h Z^4, had 7 pairs of minimal
+  vectors h n_j, the n_j would be minimal vectors of the positive form h^T P h on Z^4,
+  hence of a perfect quaternary form (a vertex of the face of the Ryshkov polyhedron), so
+  the 7 matrices n_j n_j^T are linearly independent (checked by machine: every 7 of the 12
+  minimal vectors of D_4 have independent squares, the smallest relation has 8 terms; the
+  10 of A_4 are independent).  For fixed n_1..n_7 the set of h for which some block form
+  takes the value 1 at all h n_j is the image of a manifold of dimension
+  8 + (16 - 7) - 2 = 15 < 16 (block group, matrices g with |g n_j| = 1, quotient by
+  O(2) x O(2)), hence a null set; there are countably many 7-tuples.  []
+  Consequences: at such an L, if no vertex lies on the boundary of the ball considered
+  (true for all but countably many radii), the number N_r(L) of vertices P of R(L) with
+  e^-r I <= s P <= e^r I for some s, and the volumes of their cones, are continuous in L
+  (a limit of vertices with 6 active constraints is a vertex, since a non-vertex with 6
+  minimal vectors would force a vertex with 7; the cone of 6 independent rays has bounded
+  fibres, of length <= (1/2) log(max/min) of the ratios det(x_1^i, x_1^j)^2/det(x_2^i,
+  x_2^j)^2, and projects into two ideal hexagons, so its volume is finite and varies
+  continuously).  The lattices with a block automorphism other than +-1 fixing a positive
+  block form form a closed null set.  N_r <= 2^((1 + 2 e^r)^4) on all of X_4 (the proof of
+  the upper bound uses nothing about K).
+* **PROVED** (limit of the ratio and of the cone-weight distribution; consequence of the two
+  items above).  Let rho = E_m[N_r]/v(r) (independent of r; the intensity of vertices of
+  R(L) for a random lattice).  Then, as D_K -> infinity,
+      n_2(K) / (8 pi^2 zeta_K(-1) Reg_K)  ->  rho,
+  the proportion of classes with Aut(P) != +-1 and the proportion of classes with more than
+  6 pairs of minimal vectors tend to 0, and the distribution of w_P for a uniformly chosen
+  class converges weakly to a probability law F on (0, infinity) with mean 1/rho: F is the
+  law of the volume of the cone of a typical vertex of R(L), L random.  Equivalently, for
+  Q random in the quotient the weight of the cone containing Q converges in law to
+  W(L) = volume of the cone of the vertex of R(L) minimising tr P, L random (the
+  size-biased form of F), and rho = E_m[1/W].
+  *Proof.*  Unfolding as in the upper bound, for f bounded continuous on (0, infinity),
+  sum over classes of f(vol C_P)/|Aut(P)/+-1| = (V_K/v(r)) integral of
+  (sum over the vertices P of R(L) in the r-ball of f(vol C(L, P))) d mu_K(L); the
+  integrand is bounded and continuous m-almost everywhere, so the integral converges to
+  its m-integral.  f = 1 gives the weighted count; the classes with a non-trivial
+  automorphism or a non-simple vertex are counted by an integrand supported in a closed
+  m-null set, bounded by N_r, so their number is o(V_K).  []
+  The limit does not depend on the tail bound above, which now gives in addition the
+  convergence of all moments of w_P and of E[e^(s w)], s < 2/A.
+* **Numerical** (analysis/haar_cones.py, data/derived/haar_cones.jsonl.xz; floating point,
+  not a certificate).  60,000 random lattices (Hecke points of level p = 1000003, rotated),
+  for each the vertex P(L) by linear programming and W(L) by Monte Carlo (20,000 points,
+  median relative error 5%).  59,999 vertices have exactly 6 pairs of minimal vectors and
+  the identity in their cone.  Result: rho = E[1/W] = 0.4515 +- 0.0021, i.e.
+      lim n_2(K)/(zeta_K(-1) Reg_K) = 8 pi^2 rho = 35.65 +- 0.17   (statistical error only).
+  Census: n_2/(8 pi^2 zeta Reg) is 0.40 to 0.45 for 300 < D <= 380, rising.  Quantiles
+  10/25/50/75/90/99% of w_P: predicted (F) 0.493, 0.912, 1.579, 2.646, 4.137, 13.5;
+  census classes with 250 < D <= 400 (82,921 cones): 0.526, 0.905, 1.604, 2.680, 4.278,
+  16.0 (100 < D <= 250: 0.551, 0.911, 1.610, 2.706, 4.391, 17.3): the bulk agrees to 2%,
+  the upper tail is still heavier and decreasing.  Mean of w_P: predicted 2.215, census
+  2.348 (2.416).  Share of classes with exactly 6 pairs of minimal vectors: 0.81, 0.89,
+  0.91, 0.92, 0.945 for D in (0, 60], (60, 150], (150, 250], (250, 320], (320, 400]; with
+  trivial automorphism group: 0.74, 0.89, 0.94, 0.95, 0.97 (predicted limit 1 for both).
+  Short vectors (data/derived/fibre_average_deg2.jsonl.xz): P(min >= theta D^(1/2)-scaled)
+  for theta = 0.27, 0.5, 0.7 is 0.841, 0.532, 0.251 for random lattices (20,000 lattices)
+  and 0.848, 0.541, 0.249 for d = 94 (D = 376), 0.858, 0.565, 0.286 for d = 82.
+* **Open after this.**  A closed formula for rho (it is the density of vertices of the
+  Ryshkov polyhedron of a random lattice relative to the block forms; no formula is known
+  to us); a rate of convergence (the argument is not effective); the same for rank n and
+  degree m (the list of intermediate groups is longer); whether the equidistribution
+  statement is in the literature in this form (not found; not searched systematically).
 * **Literature** (search of 24 December 2026: web search and arXiv, statements read in the
   arXiv sources; MathSciNet and zbMATH were not available, so this is not exhaustive).  No
   source was found that states the two-sided bound N_n(K) comparable to

@@ -86,6 +86,7 @@ python -m engine summary data/census/deg3_D2e4.jsonl.xz
 | equality in Leibak's bound (docs/THEORY.md 4) | criterion = exact gamma_K for all real quadratic D < 1200 (19 equalities) and five cubic fields |
 
 | mass identities (FINDINGS §10) | D = 49: zeta coefficients 0, 0, 1, 3 at 2, 3, 7, 13 from the fan; fields with h+ = 2, h = 2, 3; binary volume identity over Q(sqrt 5) within 4 standard errors; fibre bound |
+| limit object (FINDINGS §10) | squares of any 7 minimal vectors of D_4 independent; block-perfect form of random lattices has 6 minimal vectors, identity in its cone (needs scipy, else skipped) |
 | binary forms over Q(sqrt d) vs Gunnells--Yasaki Table 1 (`--slow`: all D <= 44) | identical class counts (2, 2, 3, 9, 34, 16, 22, 30, 39, 149, 97, 52, 144, 66); Leibak's 22 classes over Q(sqrt 6); edge balance and mass formula |
 | real quadratic, d < 400: Leibak--Porter--Ling Thm 1.2, Yasaki Thm 5.1 and Cor. 3.1 | n_K = 1 exactly for the types T1--T4; l_d/2 <= n_K <= l_d; 2 or 3 minimal vectors per form |
 | simplest cubics with monogenic O_K (Leibak--Porter--Ling Thm 1.5) | n_K = 2 |
@@ -145,6 +146,10 @@ Results so far are in [`analysis/FINDINGS.md`](analysis/FINDINGS.md) §3.
 * `analysis/cone_volume.py CENSUS OUT [--d ...] [--samples N] [--jobs J]`: Monte Carlo
   volumes of the Koecher cones of the perfect binary forms and the volume identity
   sum vol(C_P)/|Aut(P)/+-1| = 8 pi^2 zeta_K(-1) Reg_K (numerical check, fixed seed; FINDINGS §10).
+* `analysis/haar_cones.py OUT N [--p P] [--samples S] [--seed SEED] [--jobs J]`: the limit
+  object of FINDINGS §10: for N random lattices of R^4, the block-perfect form whose cone
+  contains the identity and the volume of that cone; prints the predicted limit of
+  n_2(K)/(ζ_K(−1) Reg_K).  Numerical; needs `scipy` (not needed by the engine or the tests).
 * `analysis/fibre_average.py CENSUS OUT SAMPLES d... [--jobs J]`: numerical check of the
   steps of the proof of n_2(K) >= zeta_K(-1) Reg_K/250 (balanced points, Siegel's mean value).
 * `analysis/shintani_check.py NMAX POL...`: partial zeta coefficients counted on the unary
@@ -181,6 +186,7 @@ Results so far are in [`analysis/FINDINGS.md`](analysis/FINDINGS.md) §3.
 | `data/derived/sails_nonvertex_extreme_deg3_D1e5.jsonl.xz` | the 123 extreme squares (D <= 10^5) that are not sail vertices: facet shape, distance, exact barycentric coordinates |
 | `data/derived/minkowski_voronoi_deg3_D2e4.jsonl.xz` | (V, E, F) of the Minkowski--Voronoi complex mod units and the number `V_degenerate` of degenerate minimal triple classes, all 832 cubic fields with D <= 20000 |
 | `data/derived/cone_volume_deg2.jsonl.xz` | per class of the binary census: Monte Carlo volume of the Koecher cone (50,000 points, standard error), cusps, largest sampled fibre; per field: both sides of the volume identity and the fibre bound L_K |
+| `data/derived/haar_cones.jsonl.xz` | 60,000 random lattices of R^4: number of minimal vectors of the block-perfect form at the identity, Monte Carlo volume of its cone (20,000 points), largest fibre |
 | `data/derived/fibre_average_deg2.jsonl.xz` | 19 fields: inequalities of the balanced-point argument on sampled points, proportion of good points, mean number of short vectors against Siegel's formula |
 | `data/derived/porter_mendelsohn_deg{2,3}_D1e5.jsonl.xz` | n_K against the Porter--Mendelsohn bound (covering radius numerical, 6 digits) |
 | `data/ERRATA.md` | discrepancies between computations, and corrections |
@@ -197,7 +203,7 @@ Results so far are in [`analysis/FINDINGS.md`](analysis/FINDINGS.md) §3.
 | B2: cubic census | D <= 10^5 done (4804 fields, analysis/FINDINGS.md); D <= 10^6 needs a go-ahead |
 | B1: real quadratic census | D <= 10^5 done (30,394 fields): LPL Thm 1.2 and Yasaki Thm 5.1 confirmed in every field; d <= 200000 squarefree (121,580 fields) done: Yasaki's total of 10,732,735 perfect forms reproduced exactly |
 | H1: binary forms | additive normalisation: census of all squarefree d <= 100 (126,321 classes, certified); Gunnells--Yasaki Table 1 reproduced except D = 184 (4308 vs 4306, ERRATA); rank-2 conjectures in analysis/FINDINGS.md section 3 |
-| mass formulas | binary volume identity PROVED and checked numerically on the whole binary census; PROVED order of magnitude for rank n >= 2 over totally real K: c(n, m) vol <= N_n(K) <= C(n, m) vol, vol = vol(GL_n(O_K) \ X) of order D^((n^2-1)/2) Reg_K; in particular zeta_K(-1) Reg_K/250 <= n_2(K) <= C zeta_K(-1) Reg_K (C not computed); limit of the ratio conjectural; literature compared (FINDINGS §10: no source found for the two-sided bound; closest are arXiv:2105.00593, 2611.06300, 2507.05792); unary partial zeta check (FINDINGS §10); multiplicative version open |
+| mass formulas | binary volume identity PROVED and checked numerically on the whole binary census; PROVED order of magnitude for rank n >= 2 over totally real K: c(n, m) vol <= N_n(K) <= C(n, m) vol, vol = vol(GL_n(O_K) \ X) of order D^((n^2-1)/2) Reg_K; in particular zeta_K(-1) Reg_K/250 <= n_2(K) <= C zeta_K(-1) Reg_K (C not computed); limit of the ratio: PROVED to exist (equidistribution of the lattices g O_K^2 in the space of lattices of R^4, via Mozes--Shah; proof in outline), numerically 35.65 ± 0.17, and the cone-weight distribution converges; literature compared (FINDINGS §10: no source found for the two-sided bound; closest are arXiv:2105.00593, 2611.06300, 2507.05792); unary partial zeta check (FINDINGS §10); multiplicative version open |
 | sails link (cubic) | D <= 10^5 done (analysis/FINDINGS.md §1): three hulls, Minkowski--Voronoi complex (V, E, F) = (2 ell, 3 ell, ell) |
 | indecomposables (cubic) | PROVED (docs/THEORY.md §7, manuscript Thm 9.4): no totally real cubic field has only squares of units as indecomposables; "only units" and the classification of ell = 1 open (FINDINGS §9) |
 
