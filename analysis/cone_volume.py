@@ -55,6 +55,26 @@ def zeta_minus_one(D):
     return Fraction(s, 60)
 
 
+def fibre_bound(D):
+    """L_K = 2 log((1 - p)/p), where [p, 1 - p] is the range of sigma_1(pi) over the totally
+    positive pi in K (x) R with Tr(pi) = 1 and Tr(pi lam^2) >= 1 for all lam in O_K \\ 0
+    (the edge of the unary Ryshkov polygon with minimal vector 1).  Every fibre of every
+    perfect cone has length <= L_K <= min(4 Reg_K, 2 log(4D/3)) (FINDINGS section 10).
+    p = max over lam with |lam'| < 1 < |lam| of (1 - lam'^2)/(lam^2 - lam'^2) (float)."""
+    s = math.sqrt(D)
+    best = 0.0
+    b = 1
+    while b == 1 or 1.0 / ((b * s - 1) ** 2 - 1) >= best:
+        for a in range(math.floor(b * s - 2), math.ceil(b * s + 2) + 1):
+            if (a - b * D) % 2:
+                continue
+            l1, l2 = (a + b * s) / 2, (a - b * s) / 2
+            if abs(l2) < 1 < abs(l1):
+                best = max(best, (1 - l2 * l2) / (l1 * l1 - l2 * l2))
+        b += 1
+    return 2 * math.log((1 - best) / best)
+
+
 def cone_data(B, A):
     """Exact data of the cone of the perfect form A, embedded: (W, betas, n_minvecs).
     W[i] = array (k, 2) of the distinct cusps at place i, as vectors sigma_i(x, y), in
@@ -153,17 +173,21 @@ def one(args):
         w = c['aut_order'] // 2
         mass += vol / w
         var += (se / w) ** 2
-        classes.append({'index': c['index'], 'vol': vol, 'se': se, 'cusps': len(W[0]),
-                        'n_minvecs': nmin, 'aut_order': c['aut_order'], 'max_fibre': lmax,
-                        'support': frac})
+        classes.append({'index': c['index'], 'vol': round(vol, 4), 'se': round(se, 4),
+                        'cusps': len(W[0]), 'n_minvecs': nmin, 'aut_order': c['aut_order'],
+                        'max_fibre': round(lmax, 4), 'support': round(frac, 4)})
     target = 8 * math.pi ** 2 * float(zeta) * reg
     vols = np.array([c['vol'] for c in classes])
+    lk = fibre_bound(O.disc)
+    max_fibre = max(c['max_fibre'] for c in classes)
     return {'d': d, 'D': O.disc, 'n_perfect': len(classes), 'zeta_minus_one': str(zeta),
             'regulator': reg, 'target': target, 'mass': mass, 'mass_se': math.sqrt(var),
             'ratio': mass / target, 'z': (mass - target) / math.sqrt(var),
             'vol_min': float(vols.min()), 'vol_median': float(np.median(vols)),
             'vol_mean': float(vols.mean()), 'vol_max': float(vols.max()),
-            'max_fibre': max(c['max_fibre'] for c in classes), 'samples': samples,
+            'max_fibre': max_fibre, 'fibre_bound': lk,
+            'fibre_ok': max_fibre <= lk + 1e-3 and lk <= min(4 * reg, 2 * math.log(4 * O.disc / 3)) + 1e-9,
+            'samples': samples,
             'census_status': rec['status'], 'classes': classes,
             'provenance': provenance(time.time() - t0)}
 
@@ -194,9 +218,10 @@ def main():
             f.write(json.dumps(r) + '\n')
             f.flush()
             print('d=%d D=%d n=%d mass=%.5f +- %.5f target=%.5f ratio=%.5f z=%+.2f vol[min,med,max]=%.3f %.3f %.3f '
-                  'max_fibre=%.2f (4 Reg=%.2f) %.0fs' % (
+                  'max_fibre=%.2f L_K=%.2f (4 Reg=%.2f) %s %.0fs' % (
                       r['d'], r['D'], r['n_perfect'], r['mass'], r['mass_se'], r['target'], r['ratio'], r['z'],
-                      r['vol_min'], r['vol_median'], r['vol_max'], r['max_fibre'], 4 * r['regulator'],
+                      r['vol_min'], r['vol_median'], r['vol_max'], r['max_fibre'], r['fibre_bound'],
+                      4 * r['regulator'], 'ok' if r['fibre_ok'] else 'FIBRE BOUND VIOLATED',
                       r['provenance']['seconds']), flush=True)
 
 
