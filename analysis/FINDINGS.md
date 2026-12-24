@@ -194,8 +194,8 @@ instead of S1[v1] + S2[v2] and is a different theory.
   1: the additive and multiplicative extreme forms are different.
 * **CONJECTURE** (rank-2 volume law).  n_2(K) is comparable to zeta_K(-1) Reg_K, which up to a
   constant is the volume of GL_2(O_K) \ {positive binary forms over K (x) R} / R_{>0} (the
-  Hilbert modular surface times the log-unit line [REF?: volume formula of the Hilbert
-  modular group]).  n_2/(zeta_K(-1) Reg_K) has median 33.7 over the 53 fields with D >= 40
+  Hilbert modular surface times the log-unit line; exact identity, numerical check and a
+  proved lower bound n_2(K) >= (4/169) zeta_K(-1) Reg_K/log(4D/3) in section 10).  n_2/(zeta_K(-1) Reg_K) has median 33.7 over the 53 fields with D >= 40
   and lies in [30.2, 35.7] for the 19 fields with D > 200; the log-log slope of n_2 against
   zeta_K(-1) Reg_K is 1.03 (against zeta_K(-1) alone 1.29).  zeta_K(-1) from the classical
   formula (1/60) sum_{b^2 < D, b = D mod 2} sigma_1((D - b^2)/4), checked against PARI's
@@ -406,3 +406,115 @@ sails summaries of pav10/sails (read-only), all 54,600 fields with D <= 10^6.
   impossibility of the unit relation together with the two convexity conditions, would
   settle the problem.
 
+
+## 10. Mass formulas: volume identities for the Voronoi cones
+
+Notation: K real quadratic of discriminant D, O = O_K, E = O^x, Reg = Reg_K; a perfect binary
+form P (minimum 1, additive normalisation, section 3) has the cone
+C_P = cone{v v^T : v minimal vector of P} in Sym_2(K (x) R) = Sym_2(R)^2.  Modulo homothety
+the cone of positive pairs (Q_1, Q_2) is H x H x R with coordinates (z_1, z_2, t),
+t = (1/2) log(det Q_1/det Q_2); vol is the product of the two hyperbolic area forms
+(curvature -1) and dt.  The certificate "mass formula" of engine/binary.py
+(sum (-1)^dim/|Stab| = 0) is the Euler characteristic and says nothing about the number of
+top cells; the identities below are positive.
+
+* **PROVED** (binary volume identity).
+  sum over GL_2(O)-classes [P] of vol(C_P)/|Aut(P)/{+-1}| = 8 pi^2 zeta_K(-1) Reg.
+  *Proof.*  By Koecher the cones C_P tile the positive cone with disjoint interiors, the
+  stabiliser of C_P is Aut(P), and only +-1 acts trivially, so the left side is
+  vol(GL_2(O) \ H x H x R).  det g = u maps t to t + 2 log|sigma_1(u)|, so the translations
+  of the t-line form 2 Reg Z and the kernel is {det = +-1}, which contains SL_2(O) with index
+  2 (diag(1, -1) reverses both orientations).  vol(SL_2(O) \ H^2) = 8 pi^2 zeta_K(-1)
+  (Siegel; Hirzebruch, *Hilbert modular surfaces*, Enseign. Math. 19 (1973)
+  [REF?: theorem number], Euler form (2 pi)^-2 times the area forms, integral 2 zeta_K(-1)).
+  Hence the volume is (8 pi^2 zeta_K(-1)/2)(2 Reg).  []
+  The identity was proposed in the form given here in a user-supplied note; the proof above
+  was checked independently.  Rank 2 over Q as a sanity check: the cone of A_2 is an ideal
+  triangle (area pi) with |Aut/{+-1}| = 6, and pi/6 = vol(PGL_2(Z) \ H).
+* **Numerical check** (Monte Carlo, not a certificate; `analysis/cone_volume.py`,
+  `data/derived/cone_volume_deg2.jsonl.xz`, 50,000 points per cone, fixed seed).  For all 64
+  fields of the binary census (126,321 cones) the two sides agree within the sampling error:
+  the ratios lie in [0.983, 1.014], the standardised deviations have mean -0.12 and standard
+  deviation 0.96 (max |z| = 2.07), and the pooled ratio is 0.99980 +- 0.00011.  With
+  2,000,000 points per cone: d = 5: 1.2651(25) against 1.26650; d = 2: 5.805(14) against
+  5.79921; d = 13: 15.724(28) against 15.72245.  This tests the census (a missing or
+  duplicated class changes the left side), the constant, and the orders |Aut(P)|, and it is
+  independent of the Euler characteristic.
+* **Consequence** (exact reformulation of the rank-2 volume law of section 3).
+  n_2(K)/(zeta_K(-1) Reg) = 8 pi^2 / (mean over the classes of vol(C_P)/|Aut(P)/{+-1}|).
+  The observed range [30.2, 35.7] of the left side for D > 200 is the statement that the
+  mean weighted cone volume lies in [2.21, 2.61].  So the **CONJECTURE**
+  n_2(K) comparable to zeta_K(-1) Reg is equivalent to: the mean weighted cone volume is
+  bounded above and below by absolute constants.
+* **PROVED** (fibre bound).  For fixed (z_1, z_2) the fibre of C_P is an interval in t (C_P is
+  convex) of length l <= L_K <= min(4 Reg, 2 log(4D/3)), where
+  L_K = 2 log((1 - p_K)/p_K) and [p_K, 1 - p_K] is the range of sigma_1(pi) over the totally
+  positive pi in K (x) R with Tr(pi) = 1 and Tr(pi lam^2) >= 1 for all lam in O \ 0.
+  *Proof.*  Let v run over the minimal vectors of P and put pi_v = P[v] in K, p_v =
+  sigma_1(pi_v) in (0, 1), so sigma_2(pi_v) = 1 - p_v.  A point (rho Q_1, Q_2) =
+  sum lam_v v v^T of the cone has rho tr(P_1 Q_1) = sum lam_v p_v and tr(P_2 Q_2) =
+  sum lam_v (1 - p_v), so rho tr(P_1 Q_1)/tr(P_2 Q_2) lies between the least and the largest
+  p_v/(1 - p_v): l <= log max_v p_v/(1 - p_v) - log min_v p_v/(1 - p_v).  For lam in O \ 0
+  the vector lam v is in O^2 \ 0, so Tr(pi_v lam^2) = Tr(P[lam v]) >= 1: pi_v is a unary form
+  of minimum 1 with minimal vector 1, a point of the edge Tr = 1 of the unary Ryshkov
+  polygon; this gives L_K.  lam = eps^{+-1} gives p_v >= 1/(1 + eps^2), i.e. L_K <= 4 Reg.
+  The Z-form lam -> Tr(pi_v lam^2) has determinant p_v (1 - p_v) D and minimum 1, so
+  Hermite (gamma_2^2 = 4/3) gives p_v (1 - p_v) >= 3/(4D), i.e. L_K <= 2 log(4D/3).  []
+  This links the binary cones to the unary theory: the values P[v] at minimal vectors are
+  unary forms of minimum 1.  Check: the largest sampled fibre is <= L_K in all 64 fields, and
+  is within 0.7% of L_K in the 14 fields with L_K = 4 Reg (d = 2, 3, 5, 10, 13, 15, 21,
+  26, 29, 35, 53, 77, 82, 85); L_K itself is within 0.01 to 1.9 of 2 log(4D/3), so
+  this argument cannot give better than log D.
+* **PROVED** (lower bound for the number of perfect binary forms).
+  n_2(K) >= 8 zeta_K(-1) Reg/(169 L_K) >= zeta_K(-1) max(2/169, (4/169) Reg/log(4D/3)).
+  *Proof.*  The minimal vectors of P are minimal vectors of a positive quaternary Z-form, so
+  there are at most 2^4 - 1 = 15 pairs +-v (two pairs in one class modulo 2 would give
+  nonzero vectors (v + w)/2, (v - w)/2 with norms adding up to the minimum).  The projection
+  of C_P to each factor H lies in the ideal polygon on the at most 15 cusps of the minimal
+  vectors, of area at most 13 pi.  With the fibre bound, vol(C_P) <= 169 pi^2 L_K; divide the
+  volume identity by this.  []
+  The first bound 2 zeta_K(-1)/169 (from L_K <= 4 Reg) is in the user-supplied note; the
+  logarithmic bound is new here.  It is within a factor log D of the conjectured order
+  zeta_K(-1) Reg, and zeta_K(-1) is comparable to D^(3/2).  Using that a quaternary lattice
+  has at most 12 pairs of minimal vectors (Korkine--Zolotareff [REF?]) replaces 169 by 100;
+  in the census the number of cusps is indeed <= 12.  Whether the bound is new in the
+  literature has not been checked.
+* **Data** (same file; volumes to about 2%).  Cone volumes over the whole census: median
+  1.65, 99% quantile 19.3, maximum 69.3 (d = 83, a cone with 12 cusps and 12 minimal vectors,
+  i.e. of D_4 type); 72% of the cones are simplicial with 6 distinct cusps (mean volume
+  1.83).  The largest volume per field grows slowly (11 for D = 5, 44 to 69 for D > 300), and
+  the smallest tends to 0 (0.0045 for d = 94).  The largest sampled fibre stays between 6 and
+  10 for the fields with Reg > 5, well below L_K (8.3 against 12.1 for d = 94, where
+  4 Reg = 61).  **CONJECTURE**: the fibres are not bounded by an absolute constant (they
+  reach 4 Reg in the fields with eps of size sqrt D, where 4 Reg is about 2 log D), so an
+  absolute bound for individual cone volumes, which would prove the lower half of the volume
+  law, is not expected; the mean is what is bounded.  The upper half would need a lower
+  bound for typical cone volumes and is not approached by these arguments.
+* **PROVED** (unary analogue, classical: Shintani's method on the Voronoi fan).  For a
+  totally real field of degree m the cones C_alpha = cone{x^2} of the perfect unary forms
+  modulo E^2 are a fundamental domain for E^2 in the totally positive orthant.  Hence
+  sum over the classes of #{beta in O, beta in C*_alpha, N(beta) = n} = [E_+ : E^2] times the
+  number of integral ideals of norm n in the trivial narrow class (C* the half-open cones
+  of `analysis/shintani_check.py`), and, comparing residues at s = 1,
+  sum over the classes of vol{x in C_alpha : prod x_i <= 1} = 2^(m-1) Reg.  The second
+  identity is the covolume statement behind the regulator sandwich (manuscript, section on
+  the sandwich); the first is an arithmetic check of the fan.
+* **CERTIFIED relative to PARI's bnfinit** (`analysis/shintani_check.py 100 ...`, exact
+  membership tests).  The coefficients a(n), n <= 100, agree with bnfisintnorm and the signs
+  of units in 37 fields (28 of the first 60 cubic fields and 8 quadratic fields, among them
+  narrow class number 2 (D = 229, 257, 697, ...), h = 2 (D = 1957), h = 3 (Q(sqrt 79),
+  Q(sqrt 229))), and with the coefficients of zeta_K (dirzetak) in the 19 of them with
+  narrow class number 1.  For D = 49: a(2), a(3), a(7), a(13) = 0, 0, 1, 3.  The other 32
+  fields tried were skipped because the search box of a thin cone was too large; they are
+  not counted as passed.
+* Rank n over Q (context, nothing computed here).  The same argument gives
+  vol(GL_n(Z) \ Sym_n^+(R)/R_{>0}) = sum vol(C_P)/|Aut(P)/{+-1}| over the perfect forms; for
+  counting, Moshchevitin (arXiv:2607.04239, Theorem 1, verified in the source) proves the
+  lower bound exp(n^2 log n/2 - O(n^2)) for the number of extreme forms by a construction,
+  not by volumes.  F. Brown (arXiv:2309.12753) studies the integrals over single perfect
+  cones [REF?: Theorem 1.5 and Remark 15.2 of the published version, not checked].
+* Multiplicative normalisation (pav10/hermite-humbert): **open**.  There the two forms are
+  scaled independently, the t-line disappears, and the expected scale is zeta_K(-1); but the
+  additive cones are not indexed by the multiplicative perfect forms, so a mass formula
+  needs a decomposition of the Hilbert modular surface attached to those forms.  Nothing is
+  claimed.

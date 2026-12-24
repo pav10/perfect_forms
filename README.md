@@ -79,6 +79,7 @@ python -m engine summary data/census/deg3_D2e4.jsonl.xz
 | gamma_K | Q(sqrt 3): gamma^2 = 16 (Leibak's bound attained); D = 1708: gamma^3 = 2D |
 | equality in Leibak's bound (docs/THEORY.md 4) | criterion = exact gamma_K for all real quadratic D < 1200 (19 equalities) and five cubic fields |
 
+| mass identities (FINDINGS §10) | D = 49: zeta coefficients 0, 0, 1, 3 at 2, 3, 7, 13 from the fan; fields with h+ = 2, h = 2, 3; binary volume identity over Q(sqrt 5) within 4 standard errors; fibre bound |
 | binary forms over Q(sqrt d) vs Gunnells--Yasaki Table 1 (`--slow`: all D <= 44) | identical class counts (2, 2, 3, 9, 34, 16, 22, 30, 39, 149, 97, 52, 144, 66); Leibak's 22 classes over Q(sqrt 6); edge balance and mass formula |
 | real quadratic, d < 400: Leibak--Porter--Ling Thm 1.2, Yasaki Thm 5.1 and Cor. 3.1 | n_K = 1 exactly for the types T1--T4; l_d/2 <= n_K <= l_d; 2 or 3 minimal vectors per form |
 | simplest cubics with monogenic O_K (Leibak--Porter--Ling Thm 1.5) | n_K = 2 |
@@ -135,6 +136,11 @@ Results so far are in [`analysis/FINDINGS.md`](analysis/FINDINGS.md) §3.
 * `analysis/binary_compare.py CENSUS [HH_TSV]`: a binary census against Gunnells--Yasaki
   Table 1, Leibak's bound gamma^4 <= 4 D^2, and the multiplicative constant of
   pav10/hermite-humbert (read-only; gamma_add >= 2 sqrt(gamma_mult) by AM-GM).
+* `analysis/cone_volume.py CENSUS OUT [--d ...] [--samples N] [--jobs J]`: Monte Carlo
+  volumes of the Koecher cones of the perfect binary forms and the volume identity
+  sum vol(C_P)/|Aut(P)/+-1| = 8 pi^2 zeta_K(-1) Reg_K (numerical check, fixed seed; FINDINGS §10).
+* `analysis/shintani_check.py NMAX POL...`: partial zeta coefficients counted on the unary
+  Voronoi fan against bnfisintnorm/dirzetak (exact arithmetic check of the fan).
 * `analysis/recheck.py CENSUS REPORT [--sample K] [--replace-dirty FIXED] [--jobs J]`:
   recompute records and compare (provenance repair, spot checks).
 * `analysis/porter_mendelsohn.py CENSUS [OUT]`: n_K against the Porter--Mendelsohn bound
@@ -166,6 +172,7 @@ Results so far are in [`analysis/FINDINGS.md`](analysis/FINDINGS.md) §3.
 | `data/derived/sails_vs_perfect_deg3_D1e5.jsonl.xz` | the same for all 4804 cubic fields with D <= 10^5 (`--census`; no relative minima as elements) |
 | `data/derived/sails_nonvertex_extreme_deg3_D1e5.jsonl.xz` | the 123 extreme squares (D <= 10^5) that are not sail vertices: facet shape, distance, exact barycentric coordinates |
 | `data/derived/minkowski_voronoi_deg3_D2e4.jsonl.xz` | (V, E, F) of the Minkowski--Voronoi complex mod units and the number `V_degenerate` of degenerate minimal triple classes, all 832 cubic fields with D <= 20000 |
+| `data/derived/cone_volume_deg2.jsonl.xz` | per class of the binary census: Monte Carlo volume of the Koecher cone (50,000 points, standard error), cusps, largest sampled fibre; per field: both sides of the volume identity and the fibre bound L_K |
 | `data/derived/porter_mendelsohn_deg{2,3}_D1e5.jsonl.xz` | n_K against the Porter--Mendelsohn bound (covering radius numerical, 6 digits) |
 | `data/ERRATA.md` | discrepancies between computations, and corrections |
 
@@ -181,6 +188,7 @@ Results so far are in [`analysis/FINDINGS.md`](analysis/FINDINGS.md) §3.
 | B2: cubic census | D <= 10^5 done (4804 fields, analysis/FINDINGS.md); D <= 10^6 needs a go-ahead |
 | B1: real quadratic census | D <= 10^5 done (30,394 fields): LPL Thm 1.2 and Yasaki Thm 5.1 confirmed in every field; d <= 200000 squarefree (121,580 fields) done: Yasaki's total of 10,732,735 perfect forms reproduced exactly |
 | H1: binary forms | additive normalisation: census of all squarefree d <= 100 (126,321 classes, certified); Gunnells--Yasaki Table 1 reproduced except D = 184 (4308 vs 4306, ERRATA); rank-2 conjectures in analysis/FINDINGS.md section 3 |
+| mass formulas | binary volume identity PROVED and checked numerically on the whole binary census; PROVED n_2(K) >= (4/169) zeta_K(-1) Reg_K/log(4D/3); unary partial zeta check (FINDINGS §10); multiplicative version open |
 | sails link (cubic) | D <= 10^5 done (analysis/FINDINGS.md §1): three hulls, Minkowski--Voronoi complex (V, E, F) = (2 ell, 3 ell, ell) |
 | indecomposables (cubic) | PROVED (docs/THEORY.md §7, manuscript Thm 9.4): no totally real cubic field has only squares of units as indecomposables; "only units" and the classification of ell = 1 open (FINDINGS §9) |
 
