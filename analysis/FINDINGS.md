@@ -192,10 +192,11 @@ instead of S1[v1] + S2[v2] and is a different theory.
   (AM-GM; Leibak's thesis Prop. 2.1 with n = 2).  In all 57 fields where both are certified,
   gamma_add^4 / (16 gamma_mult^2) lies in [1.56, 46.1] (min at d = 5, max at d = 73), never
   1: the additive and multiplicative extreme forms are different.
-* **CONJECTURE** (rank-2 volume law).  n_2(K) is comparable to zeta_K(-1) Reg_K, which up to a
+* **PROVED** in section 10 (rank-2 volume law; a conjecture when this section was written).  n_2(K) is comparable to zeta_K(-1) Reg_K, which up to a
   constant is the volume of GL_2(O_K) \ {positive binary forms over K (x) R} / R_{>0} (the
-  Hilbert modular surface times the log-unit line [REF?: volume formula of the Hilbert
-  modular group]).  n_2/(zeta_K(-1) Reg_K) has median 33.7 over the 53 fields with D >= 40
+  Hilbert modular surface times the log-unit line; exact identity, numerical check and the
+  proofs of both bounds in section 10: the law is now PROVED as an order of magnitude; the
+  existence of a limit of the ratio is the remaining conjecture).  n_2/(zeta_K(-1) Reg_K) has median 33.7 over the 53 fields with D >= 40
   and lies in [30.2, 35.7] for the 19 fields with D > 200; the log-log slope of n_2 against
   zeta_K(-1) Reg_K is 1.03 (against zeta_K(-1) alone 1.29).  zeta_K(-1) from the classical
   formula (1/60) sum_{b^2 < D, b = D mod 2} sigma_1((D - b^2)/4), checked against PARI's
@@ -406,3 +407,242 @@ sails summaries of pav10/sails (read-only), all 54,600 fields with D <= 10^6.
   impossibility of the unit relation together with the two convexity conditions, would
   settle the problem.
 
+
+## 10. Mass formulas: volume identities for the Voronoi cones
+
+Notation: K real quadratic of discriminant D, O = O_K, E = O^x, Reg = Reg_K; a perfect binary
+form P (minimum 1, additive normalisation, section 3) has the cone
+C_P = cone{v v^T : v minimal vector of P} in Sym_2(K (x) R) = Sym_2(R)^2.  Modulo homothety
+the cone of positive pairs (Q_1, Q_2) is H x H x R with coordinates (z_1, z_2, t),
+t = (1/2) log(det Q_1/det Q_2); vol is the product of the two hyperbolic area forms
+(curvature -1) and dt.  The certificate "mass formula" of engine/binary.py
+(sum (-1)^dim/|Stab| = 0) is the Euler characteristic and says nothing about the number of
+top cells; the identities below are positive.
+
+* **PROVED** (binary volume identity).
+  sum over GL_2(O)-classes [P] of vol(C_P)/|Aut(P)/{+-1}| = 8 pi^2 zeta_K(-1) Reg.
+  *Proof.*  By Koecher the cones C_P tile the positive cone with disjoint interiors, the
+  stabiliser of C_P is Aut(P), and only +-1 acts trivially, so the left side is
+  vol(GL_2(O) \ H x H x R).  det g = u maps t to t + 2 log|sigma_1(u)|, so the translations
+  of the t-line form 2 Reg Z and the kernel is {det = +-1}, which contains SL_2(O) with index
+  2 (diag(1, -1) reverses both orientations).  vol(SL_2(O) \ H^2) = 8 pi^2 zeta_K(-1)
+  (Siegel; Hirzebruch, *Hilbert modular surfaces*, Enseign. Math. 19 (1973)
+  [REF?: theorem number], Euler form (2 pi)^-2 times the area forms, integral 2 zeta_K(-1)).
+  Hence the volume is (8 pi^2 zeta_K(-1)/2)(2 Reg).  []
+  The identity was proposed in the form given here in a user-supplied note; the proof above
+  was checked independently.  Rank 2 over Q as a sanity check: the cone of A_2 is an ideal
+  triangle (area pi) with |Aut/{+-1}| = 6, and pi/6 = vol(PGL_2(Z) \ H).
+* **Numerical check** (Monte Carlo, not a certificate; `analysis/cone_volume.py`,
+  `data/derived/cone_volume_deg2.jsonl.xz`, 50,000 points per cone, fixed seed).  For all 64
+  fields of the binary census (126,321 cones) the two sides agree within the sampling error:
+  the ratios lie in [0.983, 1.014], the standardised deviations have mean -0.12 and standard
+  deviation 0.96 (max |z| = 2.07), and the pooled ratio is 0.99980 +- 0.00011.  With
+  2,000,000 points per cone: d = 5: 1.2651(25) against 1.26650; d = 2: 5.805(14) against
+  5.79921; d = 13: 15.724(28) against 15.72245.  This tests the census (a missing or
+  duplicated class changes the left side), the constant, and the orders |Aut(P)|, and it is
+  independent of the Euler characteristic.
+* **Consequence** (exact reformulation of the rank-2 volume law of section 3).
+  n_2(K)/(zeta_K(-1) Reg) = 8 pi^2 / (mean over the classes of vol(C_P)/|Aut(P)/{+-1}|).
+  The observed range [30.2, 35.7] of the left side for D > 200 is the statement that the
+  mean weighted cone volume lies in [2.21, 2.61].  So n_2(K) comparable to zeta_K(-1) Reg is equivalent to: the mean weighted cone volume is
+  bounded above and below by absolute constants.  Both bounds are PROVED below.
+* **PROVED** (fibre bound).  For fixed (z_1, z_2) the fibre of C_P is an interval in t (C_P is
+  convex) of length l <= L_K <= min(4 Reg, 2 log(4D/3)), where
+  L_K = 2 log((1 - p_K)/p_K) and [p_K, 1 - p_K] is the range of sigma_1(pi) over the totally
+  positive pi in K (x) R with Tr(pi) = 1 and Tr(pi lam^2) >= 1 for all lam in O \ 0.
+  *Proof.*  Let v run over the minimal vectors of P and put pi_v = P[v] in K, p_v =
+  sigma_1(pi_v) in (0, 1), so sigma_2(pi_v) = 1 - p_v.  A point (rho Q_1, Q_2) =
+  sum lam_v v v^T of the cone has rho tr(P_1 Q_1) = sum lam_v p_v and tr(P_2 Q_2) =
+  sum lam_v (1 - p_v), so rho tr(P_1 Q_1)/tr(P_2 Q_2) lies between the least and the largest
+  p_v/(1 - p_v): l <= log max_v p_v/(1 - p_v) - log min_v p_v/(1 - p_v).  For lam in O \ 0
+  the vector lam v is in O^2 \ 0, so Tr(pi_v lam^2) = Tr(P[lam v]) >= 1: pi_v is a unary form
+  of minimum 1 with minimal vector 1, a point of the edge Tr = 1 of the unary Ryshkov
+  polygon; this gives L_K.  lam = eps^{+-1} gives p_v >= 1/(1 + eps^2), i.e. L_K <= 4 Reg.
+  The Z-form lam -> Tr(pi_v lam^2) has determinant p_v (1 - p_v) D and minimum 1, so
+  Hermite (gamma_2^2 = 4/3) gives p_v (1 - p_v) >= 3/(4D), i.e. L_K <= 2 log(4D/3).  []
+  This links the binary cones to the unary theory: the values P[v] at minimal vectors are
+  unary forms of minimum 1.  Check: the largest sampled fibre is <= L_K in all 64 fields, and
+  is within 0.7% of L_K in the 14 fields with L_K = 4 Reg (d = 2, 3, 5, 10, 13, 15, 21,
+  26, 29, 35, 53, 77, 82, 85); L_K itself is within 0.01 to 1.9 of 2 log(4D/3), so
+  this argument cannot give better than log D.
+* **PROVED** (lower bound for the number of perfect binary forms).
+  n_2(K) >= 8 zeta_K(-1) Reg/(169 L_K) >= zeta_K(-1) max(2/169, (4/169) Reg/log(4D/3)).
+  *Proof.*  The minimal vectors of P are minimal vectors of a positive quaternary Z-form, so
+  there are at most 2^4 - 1 = 15 pairs +-v (two pairs in one class modulo 2 would give
+  nonzero vectors (v + w)/2, (v - w)/2 with norms adding up to the minimum).  The projection
+  of C_P to each factor H lies in the ideal polygon on the at most 15 cusps of the minimal
+  vectors, of area at most 13 pi.  With the fibre bound, vol(C_P) <= 169 pi^2 L_K; divide the
+  volume identity by this.  []
+  The first bound 2 zeta_K(-1)/169 (from L_K <= 4 Reg) is in the user-supplied note; the
+  logarithmic bound is new here.  It is within a factor log D of the conjectured order
+  zeta_K(-1) Reg, and zeta_K(-1) is comparable to D^(3/2).  Using that a quaternary lattice
+  has at most 12 pairs of minimal vectors (Korkine--Zolotareff [REF?]) replaces 169 by 100;
+  in the census the number of cusps is indeed <= 12.  Whether the bound is new in the
+  literature has not been checked.
+* **PROVED** (the lower half of the volume law; mean value theorem cited, not reproved).
+  n_2(K) >= c zeta_K(-1) Reg_K for every real quadratic field, with the absolute constant
+  c = 1/250 (c = 0.00415 from theta = 0.27 below; 0.0070 with at most 12 rays).  Equivalently
+  the mean weighted cone volume is at most 8 pi^2/c < 2 * 10^4 (observed: 2.2 to 2.6).
+  *Proof.*  For Q = (Q_1, Q_2) in C_P put A = tr(P_1 Q_1), B = tr(P_2 Q_2), S = Q^{-1},
+  m(S) = min of Tr S[v] on O^2 \ 0, gamma(S) = m(S)/N(det S)^(1/4) (invariant under GL_2(O)
+  and homothety).
+  (1) A + B <= 4/m(S): writing Q = sum lam_v v v^T over the minimal vectors of P,
+  <P, Q> = sum lam_v <= <P', Q> for every P' with Tr P'[v] >= 1; take P' = S/m(S), and
+  <S, Q> = 4.
+  (2) A B >= (2/D) N(det Q)^(1/2): tr(P_i Q_i) >= 2 (det P_i det Q_i)^(1/2), and
+  N(det P) >= 1/(4 D^2) by Hermite's gamma_4^4 = 4 for the quaternary Z-form of
+  determinant N(det P) D^2 and minimum 1 (Leibak's bound, section 3).
+  (3) Hence u + 1/u <= 2 sqrt(2) sqrt(D)/gamma(S) for u = (A/B)^(1/2).  Call Q good if
+  gamma(S) >= theta sqrt(D); at a good point |log(A/B)| <= 2 log kappa, where
+  kappa + 1/kappa = 2 sqrt(2)/theta.
+  (4) Along a fibre of C_P (Q_1 scaled by rho, Q_2 fixed, P fixed) log(A/B) = t + const.
+  So the good points of any fibre, however long, lie in an interval of length 4 log kappa,
+  and vol(C_P meets good) <= 169 pi^2 * 4 log kappa (projection area as before).
+  (5) Siegel's mean value theorem for SL_2(K_R)/SL_2(O) (Gargava--Serban--Viazovska,
+  arXiv:2308.15275, Theorem 4 with n = 1, verified in the source; after Siegel, Weil) on
+  each orbit of SL_2(R)^2 in the quotient: the mean number of v != 0 in O^2 with
+  Tr S[v] <= theta sqrt(D) N(det S)^(1/4) is the volume (pi^2/2) theta^2 D of the ball
+  divided by the covolume D of O^2.  Vectors come in pairs, so the good set has at least the
+  proportion 1 - (pi^2/4) theta^2 of the total volume 8 pi^2 zeta_K(-1) Reg.
+  (6) Summing (4) over the classes: n_2 * 676 pi^2 log kappa >= (1 - (pi^2/4) theta^2)
+  8 pi^2 zeta_K(-1) Reg; theta = 0.27 gives c = 0.00415.  []
+  So a fibre can be long (up to L_K), but only a bounded stretch of it lies where the lattice
+  S has no vector much shorter than typical, and such points fill a positive proportion of
+  the space.  The argument needs rank >= 2 (step 5): in rank 1 the corresponding statement
+  n_K >> Reg_K fails by a factor log D.  Whether the bound is in the literature has not
+  been checked.
+* **Numerical check** of the steps (`analysis/fibre_average.py`,
+  `data/derived/fibre_average_deg2.jsonl.xz`; Monte Carlo, not a certificate): 19 fields
+  (D = 5 to 376, among them d = 94 with Reg = 15.3), 273,114 points sampled uniformly for vol.
+  Inequalities (1), (2), (3) hold at every point; the ratio of the two sides of (3) is at
+  most 0.87.  The good proportion for theta = 0.27 is between 0.85 and 0.93 (bound 0.82), and
+  the mean number of short vectors for theta = 0.5 is between 1.16 and 1.26 for D > 30
+  (Siegel: 1.234).
+* **PROVED** (rank n over a totally real field of degree m, n >= 2; mean value theorem and
+  Koecher's theory cited).  Let K be totally real of degree m and discriminant D, O = O_K,
+  n >= 2, and N_n(K) the number of GL_n(O)-classes of perfect n-ary forms Tr P[v], v in O^n.
+  Let X~ = (Sym_n^+(R))^m / R_{>0} with an invariant measure for G = GL_n(R)^m, for instance
+  the product of invariant measures on m copies of SL_n(R)/SO(n) and the Euclidean measure
+  of the trace-zero hyperplane in the coordinates tau_i = (1/n) log det Q_i.  Then
+      N_n(K) >= c(n, m) vol(GL_n(O) \ X~),
+  with c(n, m) > 0 depending only on n and m (and the normalisation of the measure).
+  *Proof.*  Write N = nm.  By Koecher (Gunnells--Yasaki, arXiv:0908.3130, for totally real
+  fields) the cones C_P = cone{v v^T} of the perfect forms tile the positive cone, with
+  stabilisers Aut(P), and only +-1 acts trivially on X~, so
+  vol(GL_n(O) \ X~) = sum vol(C_P)/|Aut(P)/{+-1}|.  For Q in C_P put S = Q^{-1} (place by
+  place), m(S) = min of Tr S[v] on O^n \ 0, gamma(S) = m(S)/N(det S)^(1/N), and let
+  lam_1, ..., lam_N > 0 be the eigenvalues of the m matrices P_i Q_i.
+  (1) sum lam_j = <P, Q> <= <S/m(S), Q> = N/m(S), as in rank 2 (P minimises <., Q> among
+  the forms that are >= 1 on its minimal vectors).
+  (2) prod lam_j = N(det P) N(det Q) >= gamma_N^{-N} D^{-n} N(det Q): the Z-form Tr P[v] on
+  O^n has rank N, determinant N(det P) D^n and minimum 1 (Hermite's constant gamma_N).
+  (3) Hence (arithmetic mean)/(geometric mean) of the lam_j is at most
+  gamma_N D^(1/m)/gamma(S).  Call Q good if gamma(S) >= theta D^(1/m).  At a good point the
+  ratio is <= K_0 = gamma_N/theta, so with a the arithmetic mean every lam_j lies in
+  [c_1 a, N a], c_1 = K_0^{-N} N^{-(N-1)} (the largest is <= N a, the product is
+  >= (a/K_0)^N).  That is: c_1 P_i^{-1} <= Q_i/a <= N P_i^{-1} at every place, with the same
+  scalar a.
+  (4) So the good points of C_P lie in the set B(P) of classes [Q] with
+  c_1 P_i^{-1} <= s Q_i <= N P_i^{-1} for some s > 0 and all i, which is the image of
+  B(1) under an element of G; vol(B(P)) = V_0(n, m, theta) < infinity does not depend on P
+  or K.
+  (5) Siegel's mean value theorem for SL_n(K_R)/SL_n(O), n >= 2 (arXiv:2308.15275,
+  Theorem 4 with their n = 1, t = n), applied on each orbit of SL_n(K_R) in the quotient
+  exactly as in rank 2: the mean number of v != 0 in O^n with
+  Tr S[v] <= theta D^(1/m) N(det S)^(1/N) is omega_N theta^(N/2), omega_N the volume of the
+  unit ball of R^N (the covolume of O^n is D^(n/2)).  So the good set has at least the
+  proportion 1 - omega_N theta^(N/2)/2 of the volume.
+  (6) N_n(K) V_0 >= sum vol(C_P meets good)/|Aut(P)/{+-1}| >= (1 - omega_N theta^(N/2)/2)
+  vol(GL_n(O) \ X~); take theta with omega_N theta^(N/2) = 1.  []
+  Remarks.  (a) No fibres, polygons or convexity are used: near-equality in the inequality
+  of the means forces Q^{-1} to be P up to bounded distortion.  This is a second proof in
+  rank 2 over quadratic fields; there the fibre argument gives the explicit c = 1/250,
+  whereas V_0 has not been computed.  (b) For K = Q the statement is empty (n fixed).
+  (c) Step (5) fails for n = 1, as it must.  (d) The proof does not use that K is totally
+  real beyond Koecher's tiling and the mean value theorem; the case of complex places is
+  not claimed.  (e) Whether the statement is in the literature has not been checked.
+* **PROVED** (the volume).  det maps GL_n(O) onto O^x, and g acts on the tau-coordinates by
+  the translation (2/n) Log|det g|; the kernel {det = +-1} contains SL_n(O) with index 2 and
+  contains -1, which acts trivially.  Hence, for the measure above,
+  vol(GL_n(O) \ X~) = e_n (2/n)^(m-1) sqrt(m) Reg_K vol(SL_n(O) \ (SL_n(R)/SO(n))^m), with
+  e_n = 1/2 for n even and 1 for n odd.  (n = m = 2: (1/2) sqrt(2) Reg * 8 pi^2 zeta_K(-1),
+  which is 8 pi^2 zeta_K(-1) Reg for dt = sqrt(2) times the Euclidean measure.)
+* **Consequence** [REF?: covolume formula].  vol(SL_n(O) \ (SL_n(R)/SO(n))^m) =
+  C(n, m) D^((n^2-1)/2) zeta_K(2) zeta_K(3) ... zeta_K(n) (Siegel; Tamagawa number 1 for
+  SL_n; exact statement not checked against a source, consistent with
+  8 pi^2 zeta_K(-1) = (2/pi^2) D^(3/2) zeta_K(2) for n = m = 2).  With it,
+  N_n(K) >> D^((n^2-1)/2) Reg_K zeta_K(2) ... zeta_K(n) >= D^((n^2-1)/2) Reg_K, the implied
+  constant depending only on n and m.  This is the true order (upper bound below).
+* **Numerical check** of steps (1)-(3) outside rank 2 over quadratic fields: only K = Q,
+  n = 3, the cone of A_3 (`fibre_average.rational_check`, in the tests).  There is no engine
+  for rank >= 3 over K != Q or rank 2 over cubic fields yet (plan H3), so the general
+  statement rests on the proof alone.
+* **PROVED** (the matching upper bound, any rank n >= 1, elementary).  With the notation of
+  the rank-n statement, N_n(K) <= C(n, m) vol(GL_n(O) \ X~).
+  *Proof.*  Work on the side of the forms.  For a positive form A and r > 0 let U(A) be the
+  set of classes [B] with e^{-r} A_i <= s B_i <= e^r A_i for some s > 0 and all places i.
+  The relation [B] in U(A) is symmetric and G-equivariant, and vol(U(A)) = v(r) in (0, inf)
+  does not depend on A.
+  (1) Local finiteness, uniform in K: U(A) contains at most M(n, m, r) perfect forms.
+  Scale A to minimum 1 and let P' be perfect of minimum 1 with e^{-r} A <= s P' <= e^r A.
+  Comparing minima, e^{-r} <= s <= e^r, so a minimal vector v of P' has
+  Tr A[v] <= e^r s <= e^{2r}.  The set T of v != 0 in O^n with Tr A[v] <= e^{2r} has at most
+  (1 + 2 e^r)^N elements, N = nm (balls of radius 1/2 in the Z-lattice (O^n, Tr A) of
+  minimum 1), and a perfect form is determined by its minimal vectors, a subset of T.
+  (2) Unfolding.  Let F be a fundamental domain.  The integral over F of the number of
+  perfect forms in U(x) equals the sum over the classes [P] of v(r)/|Aut(P)/{+-1}| (the
+  stabiliser of the class of a form of minimum 1 is Aut(P)), and by (1) it is at most
+  M vol(GL_n(O) \ X~).
+  (3) |Aut(P)| is bounded in terms of N: an automorphism permutes the minimal vectors,
+  which span K^n and number at most 3^N, so |Aut(P)| <= 3^(Nn).  []
+  So the upper bound is a statement of local finiteness: no ball of fixed size contains
+  more than boundedly many perfect forms, however deep in a cusp.  The constant
+  (2^((1 + 2 e^r)^N) 3^(Nn) / (2 v(r))) is far from the truth and was not optimised.  For
+  n = 1 it gives n_K <= C(m) Reg_K, in agreement with the unary census (mu/Reg <= 0.95 for
+  cubic fields) and the upper half of the regulator sandwich.
+* **PROVED** (order of magnitude; citations as above).  For n >= 2 and K totally real of
+  degree m:  c(n, m) vol <= N_n(K) <= C(n, m) vol, vol = vol(GL_n(O_K) \ X~), which is
+  D^((n^2-1)/2) Reg_K zeta_K(2) ... zeta_K(n) up to constants [REF?: covolume formula].  In
+  particular the rank-2 volume law of section 3 holds:
+  zeta_K(-1) Reg_K / 250 <= n_2(K) <= C zeta_K(-1) Reg_K for every real quadratic field,
+  with an absolute C that has not been computed (the census has n_2/(zeta_K(-1) Reg_K)
+  between 13.7 (D = 12) and 125 (D = 5), and between 30.2 and 35.7 for D > 200).  **CONJECTURE** (new, from
+  the data): n_2(K)/(zeta_K(-1) Reg_K) tends to a limit near 33 as D grows; equivalently the
+  mean weighted cone volume tends to about 2.4.
+* **Data** (same file; volumes to about 2%).  Cone volumes over the whole census: median
+  1.65, 99% quantile 19.3, maximum 69.3 (d = 83, a cone with 12 cusps and 12 minimal vectors,
+  i.e. of D_4 type); 72% of the cones are simplicial with 6 distinct cusps (mean volume
+  1.83).  The largest volume per field grows slowly (11 for D = 5, 44 to 69 for D > 300), and
+  the smallest tends to 0 (0.0045 for d = 94).  The largest sampled fibre stays between 6 and
+  10 for the fields with Reg > 5, well below L_K (8.3 against 12.1 for d = 94, where
+  4 Reg = 61).  In the census single fibres reach 4 Reg in the fields with eps of size
+  sqrt D, where 4 Reg is about 2 log D (numerical).  **CONJECTURE**: fibres, and single cone
+  volumes, are not bounded by an absolute constant; the mean is (PROVED above).
+* **PROVED** (unary analogue, classical: Shintani's method on the Voronoi fan).  For a
+  totally real field of degree m the cones C_alpha = cone{x^2} of the perfect unary forms
+  modulo E^2 are a fundamental domain for E^2 in the totally positive orthant.  Hence
+  sum over the classes of #{beta in O, beta in C*_alpha, N(beta) = n} = [E_+ : E^2] times the
+  number of integral ideals of norm n in the trivial narrow class (C* the half-open cones
+  of `analysis/shintani_check.py`), and, comparing residues at s = 1,
+  sum over the classes of vol{x in C_alpha : prod x_i <= 1} = 2^(m-1) Reg.  The second
+  identity is the covolume statement behind the regulator sandwich (manuscript, section on
+  the sandwich); the first is an arithmetic check of the fan.
+* **CERTIFIED relative to PARI's bnfinit** (`analysis/shintani_check.py 100 ...`, exact
+  membership tests).  The coefficients a(n), n <= 100, agree with bnfisintnorm and the signs
+  of units in 37 fields (28 of the first 60 cubic fields and 8 quadratic fields, among them
+  narrow class number 2 (D = 229, 257, 697, ...), h = 2 (D = 1957), h = 3 (Q(sqrt 79),
+  Q(sqrt 229))), and with the coefficients of zeta_K (dirzetak) in the 19 of them with
+  narrow class number 1.  For D = 49: a(2), a(3), a(7), a(13) = 0, 0, 1, 3.  The other 32
+  fields tried were skipped because the search box of a thin cone was too large; they are
+  not counted as passed.
+* Rank n over Q (context, nothing computed here).  The same argument gives
+  vol(GL_n(Z) \ Sym_n^+(R)/R_{>0}) = sum vol(C_P)/|Aut(P)/{+-1}| over the perfect forms; for
+  counting, Moshchevitin (arXiv:2607.04239, Theorem 1, verified in the source) proves the
+  lower bound exp(n^2 log n/2 - O(n^2)) for the number of extreme forms by a construction,
+  not by volumes.  F. Brown (arXiv:2309.12753) studies the integrals over single perfect
+  cones [REF?: Theorem 1.5 and Remark 15.2 of the published version, not checked].
+* Multiplicative normalisation (pav10/hermite-humbert): **open**.  There the two forms are
+  scaled independently, the t-line disappears, and the expected scale is zeta_K(-1); but the
+  additive cones are not indexed by the multiplicative perfect forms, so a mass formula
+  needs a decomposition of the Hilbert modular surface attached to those forms.  Nothing is
+  claimed.

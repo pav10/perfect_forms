@@ -291,6 +291,38 @@ def test_gunnells_yasaki_binary(slow=False):
         assert mass_formula(V)[0] == 0, D
 
 
+def test_mass_identities():
+    """FINDINGS section 10.  Unary: partial zeta coefficients from the Voronoi fan (D = 49:
+    a(2), a(3), a(7), a(13) = 0, 0, 1, 3; fields with h+ > 1 and h > 1).  Binary: the volume
+    identity sum vol(C_P)/|Aut(P)/+-1| = 8 pi^2 zeta_K(-1) Reg_K over Q(sqrt 5) (Monte Carlo,
+    fixed seed, within 4 standard errors) and the fibre bound L_K."""
+    import json
+    import lzma
+    import math
+    sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'analysis'))
+    import cone_volume
+    import shintani_check
+    r = shintani_check.check('x^3-x^2-2*x+1', 60)
+    assert r['ok'] and r['dirzetak_compared'] and [r['a'][n] for n in (2, 3, 7, 13)] == [0, 0, 1, 3]
+    for pol in ('x^3-x^2-4*x+3', 'x^2-3', 'x^2-x-16', 'x^2-79'):
+        assert shintani_check.check(pol, 60)['ok'], pol
+    assert cone_volume.zeta_minus_one(5) == Fraction(1, 30) and cone_volume.zeta_minus_one(8) == Fraction(1, 12)
+    for line in lzma.open(os.path.join(os.path.dirname(HERE), 'data', 'census', 'binary_deg2.jsonl.xz'), 'rt'):
+        rec = json.loads(line)
+        if rec['d'] == 5:
+            break
+    v = cone_volume.one((rec, 200000))
+    assert abs(v['z']) < 4 and abs(v['ratio'] - 1) < 0.02 and v['fibre_ok'], v
+    assert abs(v['fibre_bound'] - 4 * math.log((1 + math.sqrt(5)) / 2)) < 1e-9
+    import fibre_average
+    f = fibre_average.one((rec, 2000))          # raises if inequality (1) or (2) fails at a sampled point
+    assert f['points'] > 300 and f['failed_points'] == 0 and f['worst_ratio_3'] < 1
+    assert f['good_fraction']['0.27'] > f['good_bound']['0.27'] - 0.05
+    assert 1 / 250 < fibre_average.constant(0.27) < 1 / 240
+    for n in (2, 3, 4):                         # rank-n argument, K = Q, cone of A_n
+        assert 0.3 < fibre_average.rational_check(n, 500) <= 1 + 1e-6, n
+
+
 def test_leibak_porter_ling_and_yasaki():
     """Leibak--Porter--Ling, JTNB 35 (2023), Thm 1.2: for real quadratic K = Q(sqrt d),
     n_K = 1 iff d = m^2+1 (m odd), m^2-1 (m even), m^2+4 (m odd) or m^2-4 (m > 3 odd).
