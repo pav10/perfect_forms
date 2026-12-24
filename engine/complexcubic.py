@@ -23,7 +23,7 @@ from fractions import Fraction
 import numpy as np
 
 from . import linalg
-from .pari import pari
+from .pari import pari, matrix
 from .field import member, to_frac
 
 
@@ -121,7 +121,7 @@ class ComplexCubic:
         Fincke--Pohst with a widened bound)."""
         a1, a2 = self.real(A[0]), self.real(A[1])
         G = self.gram_float(a1, a2)
-        Gp = pari.matrix(3, 3, [pari(float(x)) for x in G.flatten()])
+        Gp = matrix(3, 3, [pari(float(x)) for x in G.flatten()])
         U = pari.qflllgram(Gp)
         U = [[int(U[i, j]) for j in range(3)] for i in range(3)]
         if abs(linalg.det(U)) != 1:
@@ -129,7 +129,7 @@ class ComplexCubic:
         Um = np.array(U, dtype=float)
         Gr = Um.T @ G @ Um
         B = float(bound) * (1 + 1e-7) + 1e-12
-        V = pari.qfminim(pari.matrix(3, 3, [pari(float(x)) for x in Gr.flatten()]), B, None, 2)[2]
+        V = pari.qfminim(matrix(3, 3, [pari(float(x)) for x in Gr.flatten()]), B, None, 2)[2]
         out = []
         for j in range(int(pari.matsize(V)[1])):
             y = [int(V[i, j]) for i in range(3)]

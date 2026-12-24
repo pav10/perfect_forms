@@ -17,7 +17,7 @@ from fractions import Fraction
 import numpy as np
 
 from . import linalg
-from .pari import pari
+from .pari import pari, matrix
 
 _MEMBERS = {}
 
@@ -62,7 +62,7 @@ class Order:
                 raise ValueError('the first basis vector of the order must be 1')
         self.maximal = basis is None
         # Mo: O-coordinates -> zk coordinates (columns = basis vectors); Minv: back
-        self._Mo = pari.matrix(m, m, [self.basis_zk[j][i] for i in range(m) for j in range(m)])
+        self._Mo = matrix(m, m, [self.basis_zk[j][i] for i in range(m) for j in range(m)])
         self._Minv = self._Mo ** -1
         self.index = abs(int(pari.matdet(self._Mo)))
         if self.index == 0:
@@ -217,7 +217,7 @@ class Order:
         M = self.mult_matrix(alpha)
         den = linalg.common_denominator([t for row in M for t in row])
         m = self.m
-        H = pari.mathnf(pari.matrix(m, m, [int(t * den) for row in M for t in row]))
+        H = pari.mathnf(matrix(m, m, [int(t * den) for row in M for t in row]))
         return (den, tuple(int(H[i, j]) for i in range(m) for j in range(m)))
 
     # ------------------------------------------------------------------
@@ -286,7 +286,7 @@ class Order:
             else:
                 L = np.array([self.log_embed(u) for u in units])
                 G = L @ L.T
-                U = pari.qflllgram(pari.matrix(r, r, [pari(float(x)) for x in G.flatten()]))
+                U = pari.qflllgram(matrix(r, r, [pari(float(x)) for x in G.flatten()]))
                 U = [[int(U[i, j]) for j in range(r)] for i in range(r)]
                 if abs(linalg.det(U)) != 1:
                     raise ArithmeticError('LLL transformation not unimodular')
@@ -312,7 +312,7 @@ class Order:
         targets[i] (targets: floats; heuristic use)."""
         roots = self._hp_roots(max(256, bits))
         m = self.m
-        E = pari.matrix(m, m, [pari.subst(pari.lift(self.basis_alg[j]), 'x', roots[i])
+        E = matrix(m, m, [pari.subst(pari.lift(self.basis_alg[j]), 'x', roots[i])
                                 for i in range(m) for j in range(m)])
         t = pari.Col([pari(Fraction(float(v)).numerator) / Fraction(float(v)).denominator for v in targets])
         return list(pari.matsolve(E, t))
@@ -425,7 +425,7 @@ class Order:
             return 0
         self.fundamental_units()
         ex = self.unit_exponents_of(units)
-        M = pari.matrix(r, len(ex), [ex[j][i] for i in range(r) for j in range(len(ex))])
+        M = matrix(r, len(ex), [ex[j][i] for i in range(r) for j in range(len(ex))])
         H = pari.mathnf(M)
         if int(pari.matsize(H)[1]) != r:
             return 0
@@ -468,7 +468,7 @@ class Order:
         cols = [pari.Col(a) for a in A] + [pari.Col([-H[i, j] for i in range(mm)]) for j in range(mm)]
         Ker = pari.matkerint(pari.matconcat(pari.Vec(cols)))
         k = int(pari.matsize(Ker)[1])
-        E = pari.mathnf(pari.matrix(r, k, [Ker[i, j] for i in range(r) for j in range(k)]))
+        E = pari.mathnf(matrix(r, k, [Ker[i, j] for i in range(r) for j in range(k)]))
         if int(pari.matsize(E)[1]) != r:
             raise ArithmeticError('unit lattice of the order has wrong rank')
         self.unit_index = abs(int(pari.matdet(E)))
