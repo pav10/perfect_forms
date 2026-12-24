@@ -518,6 +518,65 @@ top cells; the identities below are positive.
   most 0.87.  The good proportion for theta = 0.27 is between 0.85 and 0.93 (bound 0.82), and
   the mean number of short vectors for theta = 0.5 is between 1.16 and 1.26 for D > 30
   (Siegel: 1.234).
+* **PROVED** (rank n over a totally real field of degree m, n >= 2; mean value theorem and
+  Koecher's theory cited).  Let K be totally real of degree m and discriminant D, O = O_K,
+  n >= 2, and N_n(K) the number of GL_n(O)-classes of perfect n-ary forms Tr P[v], v in O^n.
+  Let X~ = (Sym_n^+(R))^m / R_{>0} with an invariant measure for G = GL_n(R)^m, for instance
+  the product of invariant measures on m copies of SL_n(R)/SO(n) and the Euclidean measure
+  of the trace-zero hyperplane in the coordinates tau_i = (1/n) log det Q_i.  Then
+      N_n(K) >= c(n, m) vol(GL_n(O) \ X~),
+  with c(n, m) > 0 depending only on n and m (and the normalisation of the measure).
+  *Proof.*  Write N = nm.  By Koecher (Gunnells--Yasaki, arXiv:0908.3130, for totally real
+  fields) the cones C_P = cone{v v^T} of the perfect forms tile the positive cone, with
+  stabilisers Aut(P), and only +-1 acts trivially on X~, so
+  vol(GL_n(O) \ X~) = sum vol(C_P)/|Aut(P)/{+-1}|.  For Q in C_P put S = Q^{-1} (place by
+  place), m(S) = min of Tr S[v] on O^n \ 0, gamma(S) = m(S)/N(det S)^(1/N), and let
+  lam_1, ..., lam_N > 0 be the eigenvalues of the m matrices P_i Q_i.
+  (1) sum lam_j = <P, Q> <= <S/m(S), Q> = N/m(S), as in rank 2 (P minimises <., Q> among
+  the forms that are >= 1 on its minimal vectors).
+  (2) prod lam_j = N(det P) N(det Q) >= gamma_N^{-N} D^{-n} N(det Q): the Z-form Tr P[v] on
+  O^n has rank N, determinant N(det P) D^n and minimum 1 (Hermite's constant gamma_N).
+  (3) Hence (arithmetic mean)/(geometric mean) of the lam_j is at most
+  gamma_N D^(1/m)/gamma(S).  Call Q good if gamma(S) >= theta D^(1/m).  At a good point the
+  ratio is <= K_0 = gamma_N/theta, so with a the arithmetic mean every lam_j lies in
+  [c_1 a, N a], c_1 = K_0^{-N} N^{-(N-1)} (the largest is <= N a, the product is
+  >= (a/K_0)^N).  That is: c_1 P_i^{-1} <= Q_i/a <= N P_i^{-1} at every place, with the same
+  scalar a.
+  (4) So the good points of C_P lie in the set B(P) of classes [Q] with
+  c_1 P_i^{-1} <= s Q_i <= N P_i^{-1} for some s > 0 and all i, which is the image of
+  B(1) under an element of G; vol(B(P)) = V_0(n, m, theta) < infinity does not depend on P
+  or K.
+  (5) Siegel's mean value theorem for SL_n(K_R)/SL_n(O), n >= 2 (arXiv:2308.15275,
+  Theorem 4 with their n = 1, t = n), applied on each orbit of SL_n(K_R) in the quotient
+  exactly as in rank 2: the mean number of v != 0 in O^n with
+  Tr S[v] <= theta D^(1/m) N(det S)^(1/N) is omega_N theta^(N/2), omega_N the volume of the
+  unit ball of R^N (the covolume of O^n is D^(n/2)).  So the good set has at least the
+  proportion 1 - omega_N theta^(N/2)/2 of the volume.
+  (6) N_n(K) V_0 >= sum vol(C_P meets good)/|Aut(P)/{+-1}| >= (1 - omega_N theta^(N/2)/2)
+  vol(GL_n(O) \ X~); take theta with omega_N theta^(N/2) = 1.  []
+  Remarks.  (a) No fibres, polygons or convexity are used: near-equality in the inequality
+  of the means forces Q^{-1} to be P up to bounded distortion.  This is a second proof in
+  rank 2 over quadratic fields; there the fibre argument gives the explicit c = 1/250,
+  whereas V_0 has not been computed.  (b) For K = Q the statement is empty (n fixed).
+  (c) Step (5) fails for n = 1, as it must.  (d) The proof does not use that K is totally
+  real beyond Koecher's tiling and the mean value theorem; the case of complex places is
+  not claimed.  (e) Whether the statement is in the literature has not been checked.
+* **PROVED** (the volume).  det maps GL_n(O) onto O^x, and g acts on the tau-coordinates by
+  the translation (2/n) Log|det g|; the kernel {det = +-1} contains SL_n(O) with index 2 and
+  contains -1, which acts trivially.  Hence, for the measure above,
+  vol(GL_n(O) \ X~) = e_n (2/n)^(m-1) sqrt(m) Reg_K vol(SL_n(O) \ (SL_n(R)/SO(n))^m), with
+  e_n = 1/2 for n even and 1 for n odd.  (n = m = 2: (1/2) sqrt(2) Reg * 8 pi^2 zeta_K(-1),
+  which is 8 pi^2 zeta_K(-1) Reg for dt = sqrt(2) times the Euclidean measure.)
+* **Consequence** [REF?: covolume formula].  vol(SL_n(O) \ (SL_n(R)/SO(n))^m) =
+  C(n, m) D^((n^2-1)/2) zeta_K(2) zeta_K(3) ... zeta_K(n) (Siegel; Tamagawa number 1 for
+  SL_n; exact statement not checked against a source, consistent with
+  8 pi^2 zeta_K(-1) = (2/pi^2) D^(3/2) zeta_K(2) for n = m = 2).  With it,
+  N_n(K) >> D^((n^2-1)/2) Reg_K zeta_K(2) ... zeta_K(n) >= D^((n^2-1)/2) Reg_K, the implied
+  constant depending only on n and m.  **CONJECTURE**: this is the true order of N_n(K).
+* **Numerical check** of steps (1)-(3) outside rank 2 over quadratic fields: only K = Q,
+  n = 3, the cone of A_3 (`fibre_average.rational_check`, in the tests).  There is no engine
+  for rank >= 3 over K != Q or rank 2 over cubic fields yet (plan H3), so the general
+  statement rests on the proof alone.
 * **Data** (same file; volumes to about 2%).  Cone volumes over the whole census: median
   1.65, 99% quantile 19.3, maximum 69.3 (d = 83, a cone with 12 cusps and 12 minimal vectors,
   i.e. of D_4 type); 72% of the cones are simplicial with 6 distinct cusps (mean volume

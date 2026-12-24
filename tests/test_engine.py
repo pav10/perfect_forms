@@ -319,6 +319,8 @@ def test_mass_identities():
     assert f['points'] > 300 and f['failed_points'] == 0 and f['worst_ratio_3'] < 1
     assert f['good_fraction']['0.27'] > f['good_bound']['0.27'] - 0.05
     assert 1 / 250 < fibre_average.constant(0.27) < 1 / 240
+    for n in (2, 3, 4):                         # rank-n argument, K = Q, cone of A_n
+        assert 0.3 < fibre_average.rational_check(n, 500) <= 1 + 1e-6, n
 
 
 def test_leibak_porter_ling_and_yasaki():

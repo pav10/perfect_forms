@@ -50,6 +50,31 @@ def constant(theta, rays=15):
     return (1 - math.pi ** 2 * theta ** 2 / 4) * 8 / (4 * (rays - 2) ** 2 * math.log(kappa))
 
 
+def rational_check(n=3, points=2000, seed=1):
+    """Steps (1)-(3) of the rank-n argument for K = Q and the perfect form A_n (minimum 1):
+    for random Q in its cone, tr(P Q) <= n/m(S) and
+    (arithmetic mean)/(geometric mean) of the eigenvalues of P Q <= gamma_n/gamma(S), S = Q^{-1}.
+    Returns the largest ratio of the two sides of the last inequality (must be <= 1)."""
+    hermite = {2: (4 / 3) ** 0.5, 3: 2 ** (1 / 3), 4: 2 ** 0.5}[n]
+    P = (np.eye(n) * 2 - np.eye(n, k=1) - np.eye(n, k=-1)) / 2
+    vecs = [np.array([1.0 if i <= k <= j else 0.0 for k in range(n)]) for i in range(n) for j in range(i, n)]
+    assert all(abs(v @ P @ v - 1) < 1e-12 for v in vecs)
+    rng = np.random.default_rng(seed)
+    worst = 0.0
+    for _ in range(points):
+        lam = rng.exponential(size=len(vecs)) ** rng.integers(1, 6)
+        Q = sum(l * np.outer(v, v) for l, v in zip(lam, vecs))
+        S = np.linalg.inv(Q)
+        G = pari.matrix(n, n, [float(t) for t in ((S + S.T) / 2).flatten()])
+        m = float(pari.qfminim(G, None, 1, 2)[1])
+        ev = np.linalg.eigvals(P @ Q).real
+        if not ev.sum() <= n / m * (1 + 1e-6):
+            raise ArithmeticError('step (1) fails')
+        gamma = m / np.linalg.det(S) ** (1 / n)
+        worst = max(worst, ev.mean() / np.exp(np.log(ev).mean()) * gamma / hermite)
+    return worst
+
+
 def _corners(w):
     out = []
     for t in range(len(w) - 2):
