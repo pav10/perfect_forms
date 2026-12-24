@@ -337,6 +337,32 @@ def test_mass_identities():
         assert 0.3 < fibre_average.rational_check(n, 500) <= 1 + 1e-6, n
 
 
+def test_haar_cones():
+    """FINDINGS section 10, limit object: every 7 minimal vectors of D_4 have independent
+    squares (genericity lemma); for random lattices the block-perfect form at the identity
+    has 6 minimal vectors and the identity in its cone (skipped without scipy)."""
+    import itertools
+    import numpy as np
+    e = np.eye(4, dtype=int)
+    D4 = [e[i] + s * e[j] for i in range(4) for j in range(i + 1, 4) for s in (1, -1)]
+    A4 = [e[i] for i in range(4)] + [e[i] - e[j] for i in range(4) for j in range(i + 1, 4)]
+    rk = lambda vs: np.linalg.matrix_rank(np.array([np.outer(v, v)[np.triu_indices(4)] for v in vs]))
+    assert rk(D4) == 10 and rk(A4) == 10
+    assert min(rk(c) for c in itertools.combinations(D4, 7)) == 7
+    assert min(rk(c) for c in itertools.combinations(D4, 8)) == 7
+    try:
+        import scipy                                   # noqa: F401
+    except ImportError:
+        print('    (scipy missing: random lattice part skipped)')
+        return
+    sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'analysis'))
+    import haar_cones
+    recs = haar_cones.one((7, 40, 1000003, 4000))
+    assert all(r['n_minvecs'] == 6 and r['identity_in_cone'] for r in recs)
+    w = np.array([r['vol'] for r in recs])
+    assert w.min() > 0 and 2 < w.mean() < 9, w.mean()
+
+
 def test_leibak_porter_ling_and_yasaki():
     """Leibak--Porter--Ling, JTNB 35 (2023), Thm 1.2: for real quadratic K = Q(sqrt d),
     n_K = 1 iff d = m^2+1 (m odd), m^2-1 (m even), m^2+4 (m odd) or m^2-4 (m > 3 odd).
