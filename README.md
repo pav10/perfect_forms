@@ -139,6 +139,8 @@ Results so far are in [`analysis/FINDINGS.md`](analysis/FINDINGS.md) §3.
 * `analysis/cone_volume.py CENSUS OUT [--d ...] [--samples N] [--jobs J]`: Monte Carlo
   volumes of the Koecher cones of the perfect binary forms and the volume identity
   sum vol(C_P)/|Aut(P)/+-1| = 8 pi^2 zeta_K(-1) Reg_K (numerical check, fixed seed; FINDINGS §10).
+* `analysis/fibre_average.py CENSUS OUT SAMPLES d... [--jobs J]`: numerical check of the
+  steps of the proof of n_2(K) >= zeta_K(-1) Reg_K/250 (balanced points, Siegel's mean value).
 * `analysis/shintani_check.py NMAX POL...`: partial zeta coefficients counted on the unary
   Voronoi fan against bnfisintnorm/dirzetak (exact arithmetic check of the fan).
 * `analysis/recheck.py CENSUS REPORT [--sample K] [--replace-dirty FIXED] [--jobs J]`:
@@ -173,6 +175,7 @@ Results so far are in [`analysis/FINDINGS.md`](analysis/FINDINGS.md) §3.
 | `data/derived/sails_nonvertex_extreme_deg3_D1e5.jsonl.xz` | the 123 extreme squares (D <= 10^5) that are not sail vertices: facet shape, distance, exact barycentric coordinates |
 | `data/derived/minkowski_voronoi_deg3_D2e4.jsonl.xz` | (V, E, F) of the Minkowski--Voronoi complex mod units and the number `V_degenerate` of degenerate minimal triple classes, all 832 cubic fields with D <= 20000 |
 | `data/derived/cone_volume_deg2.jsonl.xz` | per class of the binary census: Monte Carlo volume of the Koecher cone (50,000 points, standard error), cusps, largest sampled fibre; per field: both sides of the volume identity and the fibre bound L_K |
+| `data/derived/fibre_average_deg2.jsonl.xz` | 19 fields: inequalities of the balanced-point argument on sampled points, proportion of good points, mean number of short vectors against Siegel's formula |
 | `data/derived/porter_mendelsohn_deg{2,3}_D1e5.jsonl.xz` | n_K against the Porter--Mendelsohn bound (covering radius numerical, 6 digits) |
 | `data/ERRATA.md` | discrepancies between computations, and corrections |
 
@@ -188,7 +191,7 @@ Results so far are in [`analysis/FINDINGS.md`](analysis/FINDINGS.md) §3.
 | B2: cubic census | D <= 10^5 done (4804 fields, analysis/FINDINGS.md); D <= 10^6 needs a go-ahead |
 | B1: real quadratic census | D <= 10^5 done (30,394 fields): LPL Thm 1.2 and Yasaki Thm 5.1 confirmed in every field; d <= 200000 squarefree (121,580 fields) done: Yasaki's total of 10,732,735 perfect forms reproduced exactly |
 | H1: binary forms | additive normalisation: census of all squarefree d <= 100 (126,321 classes, certified); Gunnells--Yasaki Table 1 reproduced except D = 184 (4308 vs 4306, ERRATA); rank-2 conjectures in analysis/FINDINGS.md section 3 |
-| mass formulas | binary volume identity PROVED and checked numerically on the whole binary census; PROVED n_2(K) >= (4/169) zeta_K(-1) Reg_K/log(4D/3); unary partial zeta check (FINDINGS §10); multiplicative version open |
+| mass formulas | binary volume identity PROVED and checked numerically on the whole binary census; PROVED n_2(K) >= zeta_K(-1) Reg_K/250 (lower half of the rank-2 volume law; upper half open); unary partial zeta check (FINDINGS §10); multiplicative version open |
 | sails link (cubic) | D <= 10^5 done (analysis/FINDINGS.md §1): three hulls, Minkowski--Voronoi complex (V, E, F) = (2 ell, 3 ell, ell) |
 | indecomposables (cubic) | PROVED (docs/THEORY.md §7, manuscript Thm 9.4): no totally real cubic field has only squares of units as indecomposables; "only units" and the classification of ell = 1 open (FINDINGS §9) |
 

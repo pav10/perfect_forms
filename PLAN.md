@@ -164,7 +164,7 @@ This settles numerically how far apart the two sides of the volume sandwich are,
 
 This measures how much of the count tensor constructions account for.
 
-**H5. Mass formulas (volume identities).** The Koecher cones of the perfect binary forms tile H × H × R modulo GL_2(O_K), so Σ vol(C_P)/|Aut(P)/±1| = 8π² ζ_K(−1) Reg_K. Status (analysis/FINDINGS.md §10): identity PROVED and checked numerically on the census; fibre bound and n_2(K) ≥ (4/169) ζ_K(−1) Reg_K / log(4D/3) PROVED. Open: (a) bound the *mean* cone volume by an absolute constant (this is the lower half of the volume law n_2 ≍ ζ_K(−1) Reg_K); (b) a mass formula in the multiplicative normalisation; (c) the same over cubic fields once H3 has data.
+**H5. Mass formulas (volume identities).** The Koecher cones of the perfect binary forms tile H × H × R modulo GL_2(O_K), so Σ vol(C_P)/|Aut(P)/±1| = 8π² ζ_K(−1) Reg_K. Status (analysis/FINDINGS.md §10): identity PROVED and checked numerically on the census; fibre bound PROVED; n_2(K) ≥ ζ_K(−1) Reg_K / 250 PROVED (balanced points and Siegel's mean value theorem: the lower half of the volume law n_2 ≍ ζ_K(−1) Reg_K). Open: (a) the upper half n_2 ≪ ζ_K(−1) Reg_K (a lower bound for typical cone volumes), and the same argument for rank n over a totally real field of degree m; (b) a mass formula in the multiplicative normalisation; (c) the same over cubic fields once H3 has data.
 
 **H4. Gunnells–Yasaki Thm 5.3.** For every perfect form produced in H1–H3, test sign-genericity of the minimal vectors. Search systematically for a counterexample to the genericity assumption for m ≥ 3, or for evidence that it always holds.
 

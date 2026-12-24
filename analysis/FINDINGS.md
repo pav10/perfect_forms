@@ -194,8 +194,8 @@ instead of S1[v1] + S2[v2] and is a different theory.
   1: the additive and multiplicative extreme forms are different.
 * **CONJECTURE** (rank-2 volume law).  n_2(K) is comparable to zeta_K(-1) Reg_K, which up to a
   constant is the volume of GL_2(O_K) \ {positive binary forms over K (x) R} / R_{>0} (the
-  Hilbert modular surface times the log-unit line; exact identity, numerical check and a
-  proved lower bound n_2(K) >= (4/169) zeta_K(-1) Reg_K/log(4D/3) in section 10).  n_2/(zeta_K(-1) Reg_K) has median 33.7 over the 53 fields with D >= 40
+  Hilbert modular surface times the log-unit line; exact identity, numerical check and the
+  PROVED lower half n_2(K) >= zeta_K(-1) Reg_K/250 in section 10; the upper half is open).  n_2/(zeta_K(-1) Reg_K) has median 33.7 over the 53 fields with D >= 40
   and lies in [30.2, 35.7] for the 19 fields with D > 200; the log-log slope of n_2 against
   zeta_K(-1) Reg_K is 1.03 (against zeta_K(-1) alone 1.29).  zeta_K(-1) from the classical
   formula (1/60) sum_{b^2 < D, b = D mod 2} sigma_1((D - b^2)/4), checked against PARI's
@@ -443,9 +443,9 @@ top cells; the identities below are positive.
 * **Consequence** (exact reformulation of the rank-2 volume law of section 3).
   n_2(K)/(zeta_K(-1) Reg) = 8 pi^2 / (mean over the classes of vol(C_P)/|Aut(P)/{+-1}|).
   The observed range [30.2, 35.7] of the left side for D > 200 is the statement that the
-  mean weighted cone volume lies in [2.21, 2.61].  So the **CONJECTURE**
-  n_2(K) comparable to zeta_K(-1) Reg is equivalent to: the mean weighted cone volume is
-  bounded above and below by absolute constants.
+  mean weighted cone volume lies in [2.21, 2.61].  So n_2(K) comparable to zeta_K(-1) Reg is equivalent to: the mean weighted cone volume is
+  bounded above and below by absolute constants.  The upper bound for the mean (lower bound
+  for n_2) is PROVED below; the lower bound for the mean is a **CONJECTURE**.
 * **PROVED** (fibre bound).  For fixed (z_1, z_2) the fibre of C_P is an interval in t (C_P is
   convex) of length l <= L_K <= min(4 Reg, 2 log(4D/3)), where
   L_K = 2 log((1 - p_K)/p_K) and [p_K, 1 - p_K] is the range of sigma_1(pi) over the totally
@@ -479,17 +479,55 @@ top cells; the identities below are positive.
   has at most 12 pairs of minimal vectors (Korkine--Zolotareff [REF?]) replaces 169 by 100;
   in the census the number of cusps is indeed <= 12.  Whether the bound is new in the
   literature has not been checked.
+* **PROVED** (the lower half of the volume law; mean value theorem cited, not reproved).
+  n_2(K) >= c zeta_K(-1) Reg_K for every real quadratic field, with the absolute constant
+  c = 1/250 (c = 0.00415 from theta = 0.27 below; 0.0070 with at most 12 rays).  Equivalently
+  the mean weighted cone volume is at most 8 pi^2/c < 2 * 10^4 (observed: 2.2 to 2.6).
+  *Proof.*  For Q = (Q_1, Q_2) in C_P put A = tr(P_1 Q_1), B = tr(P_2 Q_2), S = Q^{-1},
+  m(S) = min of Tr S[v] on O^2 \ 0, gamma(S) = m(S)/N(det S)^(1/4) (invariant under GL_2(O)
+  and homothety).
+  (1) A + B <= 4/m(S): writing Q = sum lam_v v v^T over the minimal vectors of P,
+  <P, Q> = sum lam_v <= <P', Q> for every P' with Tr P'[v] >= 1; take P' = S/m(S), and
+  <S, Q> = 4.
+  (2) A B >= (2/D) N(det Q)^(1/2): tr(P_i Q_i) >= 2 (det P_i det Q_i)^(1/2), and
+  N(det P) >= 1/(4 D^2) by Hermite's gamma_4^4 = 4 for the quaternary Z-form of
+  determinant N(det P) D^2 and minimum 1 (Leibak's bound, section 3).
+  (3) Hence u + 1/u <= 2 sqrt(2) sqrt(D)/gamma(S) for u = (A/B)^(1/2).  Call Q good if
+  gamma(S) >= theta sqrt(D); at a good point |log(A/B)| <= 2 log kappa, where
+  kappa + 1/kappa = 2 sqrt(2)/theta.
+  (4) Along a fibre of C_P (Q_1 scaled by rho, Q_2 fixed, P fixed) log(A/B) = t + const.
+  So the good points of any fibre, however long, lie in an interval of length 4 log kappa,
+  and vol(C_P meets good) <= 169 pi^2 * 4 log kappa (projection area as before).
+  (5) Siegel's mean value theorem for SL_2(K_R)/SL_2(O) (Gargava--Serban--Viazovska,
+  arXiv:2308.15275, Theorem 4 with n = 1, verified in the source; after Siegel, Weil) on
+  each orbit of SL_2(R)^2 in the quotient: the mean number of v != 0 in O^2 with
+  Tr S[v] <= theta sqrt(D) N(det S)^(1/4) is the volume (pi^2/2) theta^2 D of the ball
+  divided by the covolume D of O^2.  Vectors come in pairs, so the good set has at least the
+  proportion 1 - (pi^2/4) theta^2 of the total volume 8 pi^2 zeta_K(-1) Reg.
+  (6) Summing (4) over the classes: n_2 * 676 pi^2 log kappa >= (1 - (pi^2/4) theta^2)
+  8 pi^2 zeta_K(-1) Reg; theta = 0.27 gives c = 0.00415.  []
+  So a fibre can be long (up to L_K), but only a bounded stretch of it lies where the lattice
+  S has no vector much shorter than typical, and such points fill a positive proportion of
+  the space.  The argument needs rank >= 2 (step 5): in rank 1 the corresponding statement
+  n_K >> Reg_K fails by a factor log D.  Whether the bound is in the literature has not
+  been checked.
+* **Numerical check** of the steps (`analysis/fibre_average.py`,
+  `data/derived/fibre_average_deg2.jsonl.xz`; Monte Carlo, not a certificate): 19 fields
+  (D = 5 to 376, among them d = 94 with Reg = 15.3), 273,114 points sampled uniformly for vol.
+  Inequalities (1), (2), (3) hold at every point; the ratio of the two sides of (3) is at
+  most 0.87.  The good proportion for theta = 0.27 is between 0.85 and 0.93 (bound 0.82), and
+  the mean number of short vectors for theta = 0.5 is between 1.16 and 1.26 for D > 30
+  (Siegel: 1.234).
 * **Data** (same file; volumes to about 2%).  Cone volumes over the whole census: median
   1.65, 99% quantile 19.3, maximum 69.3 (d = 83, a cone with 12 cusps and 12 minimal vectors,
   i.e. of D_4 type); 72% of the cones are simplicial with 6 distinct cusps (mean volume
   1.83).  The largest volume per field grows slowly (11 for D = 5, 44 to 69 for D > 300), and
   the smallest tends to 0 (0.0045 for d = 94).  The largest sampled fibre stays between 6 and
   10 for the fields with Reg > 5, well below L_K (8.3 against 12.1 for d = 94, where
-  4 Reg = 61).  **CONJECTURE**: the fibres are not bounded by an absolute constant (they
-  reach 4 Reg in the fields with eps of size sqrt D, where 4 Reg is about 2 log D), so an
-  absolute bound for individual cone volumes, which would prove the lower half of the volume
-  law, is not expected; the mean is what is bounded.  The upper half would need a lower
-  bound for typical cone volumes and is not approached by these arguments.
+  4 Reg = 61).  In the census single fibres reach 4 Reg in the fields with eps of size
+  sqrt D, where 4 Reg is about 2 log D (numerical).  **CONJECTURE**: fibres, and single cone
+  volumes, are not bounded by an absolute constant; the mean is (PROVED above).  The upper half of the volume law (n_2 << zeta_K(-1) Reg) would
+  need a lower bound for typical cone volumes and is not approached by these arguments.
 * **PROVED** (unary analogue, classical: Shintani's method on the Voronoi fan).  For a
   totally real field of degree m the cones C_alpha = cone{x^2} of the perfect unary forms
   modulo E^2 are a fundamental domain for E^2 in the totally positive orthant.  Hence

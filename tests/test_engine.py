@@ -314,6 +314,11 @@ def test_mass_identities():
     v = cone_volume.one((rec, 200000))
     assert abs(v['z']) < 4 and abs(v['ratio'] - 1) < 0.02 and v['fibre_ok'], v
     assert abs(v['fibre_bound'] - 4 * math.log((1 + math.sqrt(5)) / 2)) < 1e-9
+    import fibre_average
+    f = fibre_average.one((rec, 2000))          # raises if inequality (1) or (2) fails at a sampled point
+    assert f['points'] > 300 and f['failed_points'] == 0 and f['worst_ratio_3'] < 1
+    assert f['good_fraction']['0.27'] > f['good_bound']['0.27'] - 0.05
+    assert 1 / 250 < fibre_average.constant(0.27) < 1 / 240
 
 
 def test_leibak_porter_ling_and_yasaki():
