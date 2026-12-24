@@ -14,6 +14,11 @@
   `python tests/test_engine.py --slow` also re-derives the 832-field cubic census
   against `data/legacy/census_cubic_D20000_gp.jsonl`.
 - Runs expected to take much more than an hour need the user's go-ahead.
+- Build PARI matrices with `engine.pari.matrix(m, n, entries)`, never with `pari.matrix`
+  (and do not assign `M[i, j] = x` on a `Gen`): both store entries as PARI clones, and
+  PARI's `qflllgram` releases such clones, which aborts with a double free under
+  cypari2 2.2.9 (hidden by a reference leak in cypari2 <= 2.2.4).  The suite is tested
+  with cypari2 2.2.4 and 2.2.9.
 - Run long jobs from a frozen worktree (`git worktree add <scratch>/wt HEAD`), never from
   the working copy you are editing: worker processes import the engine when they start,
   so edits during a run would change the code mid-run.

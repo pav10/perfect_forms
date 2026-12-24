@@ -16,7 +16,7 @@ voronoi_unary.gp to any dimension.
 from fractions import Fraction
 from math import gcd, isqrt
 
-from .pari import pari
+from .pari import pari, matrix
 
 
 def _lcm(a, b):
@@ -64,7 +64,7 @@ def integral_gram(G):
 def lll(Gi):
     """(U, U^T Gi U) with U unimodular (columns = new basis), Gi integral and PD."""
     n = len(Gi)
-    Up = pari.qflllgram(pari.matrix(n, n, [x for row in Gi for x in row]))
+    Up = pari.qflllgram(matrix(n, n, [x for row in Gi for x in row]))
     if int(pari.matsize(Up)[1]) != n:
         raise ArithmeticError('qflllgram: matrix not positive definite')
     U = [[int(Up[i, j]) for j in range(n)] for i in range(n)]

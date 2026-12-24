@@ -19,8 +19,14 @@ mathematics behind every step is in [`docs/THEORY.md`](docs/THEORY.md).
 
 ```bash
 pip install -r requirements.txt        # cypari2 (brings PARI), numpy
-python tests/test_engine.py            # 18 checks, ~2 min;  --slow adds the 832-field census
+python tests/test_engine.py            # 20 checks, ~2 min;  --slow adds the 832-field census
 ```
+
+Tested with cypari2 2.2.4 (PARI 2.17.2; the version in the provenance of the census
+records) and cypari2 2.2.9 (PARI 2.19.1), Python 3.13.  PARI matrices are built with
+`engine.pari.matrix`, never with `pari.matrix`: the latter stores its entries as PARI
+clones, PARI's `qflllgram` releases such clones of its argument, and with cypari2 2.2.9
+this is a double free (`Unhandled SIGABRT`); see the docstring of `engine.pari.matrix`.
 
 ## Quick start
 
