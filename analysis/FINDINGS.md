@@ -192,10 +192,11 @@ instead of S1[v1] + S2[v2] and is a different theory.
   (AM-GM; Leibak's thesis Prop. 2.1 with n = 2).  In all 57 fields where both are certified,
   gamma_add^4 / (16 gamma_mult^2) lies in [1.56, 46.1] (min at d = 5, max at d = 73), never
   1: the additive and multiplicative extreme forms are different.
-* **CONJECTURE** (rank-2 volume law).  n_2(K) is comparable to zeta_K(-1) Reg_K, which up to a
+* **PROVED** in section 10 (rank-2 volume law; a conjecture when this section was written).  n_2(K) is comparable to zeta_K(-1) Reg_K, which up to a
   constant is the volume of GL_2(O_K) \ {positive binary forms over K (x) R} / R_{>0} (the
   Hilbert modular surface times the log-unit line; exact identity, numerical check and the
-  PROVED lower half n_2(K) >= zeta_K(-1) Reg_K/250 in section 10; the upper half is open).  n_2/(zeta_K(-1) Reg_K) has median 33.7 over the 53 fields with D >= 40
+  proofs of both bounds in section 10: the law is now PROVED as an order of magnitude; the
+  existence of a limit of the ratio is the remaining conjecture).  n_2/(zeta_K(-1) Reg_K) has median 33.7 over the 53 fields with D >= 40
   and lies in [30.2, 35.7] for the 19 fields with D > 200; the log-log slope of n_2 against
   zeta_K(-1) Reg_K is 1.03 (against zeta_K(-1) alone 1.29).  zeta_K(-1) from the classical
   formula (1/60) sum_{b^2 < D, b = D mod 2} sigma_1((D - b^2)/4), checked against PARI's
@@ -444,8 +445,7 @@ top cells; the identities below are positive.
   n_2(K)/(zeta_K(-1) Reg) = 8 pi^2 / (mean over the classes of vol(C_P)/|Aut(P)/{+-1}|).
   The observed range [30.2, 35.7] of the left side for D > 200 is the statement that the
   mean weighted cone volume lies in [2.21, 2.61].  So n_2(K) comparable to zeta_K(-1) Reg is equivalent to: the mean weighted cone volume is
-  bounded above and below by absolute constants.  The upper bound for the mean (lower bound
-  for n_2) is PROVED below; the lower bound for the mean is a **CONJECTURE**.
+  bounded above and below by absolute constants.  Both bounds are PROVED below.
 * **PROVED** (fibre bound).  For fixed (z_1, z_2) the fibre of C_P is an interval in t (C_P is
   convex) of length l <= L_K <= min(4 Reg, 2 log(4D/3)), where
   L_K = 2 log((1 - p_K)/p_K) and [p_K, 1 - p_K] is the range of sigma_1(pi) over the totally
@@ -572,11 +572,43 @@ top cells; the identities below are positive.
   SL_n; exact statement not checked against a source, consistent with
   8 pi^2 zeta_K(-1) = (2/pi^2) D^(3/2) zeta_K(2) for n = m = 2).  With it,
   N_n(K) >> D^((n^2-1)/2) Reg_K zeta_K(2) ... zeta_K(n) >= D^((n^2-1)/2) Reg_K, the implied
-  constant depending only on n and m.  **CONJECTURE**: this is the true order of N_n(K).
+  constant depending only on n and m.  This is the true order (upper bound below).
 * **Numerical check** of steps (1)-(3) outside rank 2 over quadratic fields: only K = Q,
   n = 3, the cone of A_3 (`fibre_average.rational_check`, in the tests).  There is no engine
   for rank >= 3 over K != Q or rank 2 over cubic fields yet (plan H3), so the general
   statement rests on the proof alone.
+* **PROVED** (the matching upper bound, any rank n >= 1, elementary).  With the notation of
+  the rank-n statement, N_n(K) <= C(n, m) vol(GL_n(O) \ X~).
+  *Proof.*  Work on the side of the forms.  For a positive form A and r > 0 let U(A) be the
+  set of classes [B] with e^{-r} A_i <= s B_i <= e^r A_i for some s > 0 and all places i.
+  The relation [B] in U(A) is symmetric and G-equivariant, and vol(U(A)) = v(r) in (0, inf)
+  does not depend on A.
+  (1) Local finiteness, uniform in K: U(A) contains at most M(n, m, r) perfect forms.
+  Scale A to minimum 1 and let P' be perfect of minimum 1 with e^{-r} A <= s P' <= e^r A.
+  Comparing minima, e^{-r} <= s <= e^r, so a minimal vector v of P' has
+  Tr A[v] <= e^r s <= e^{2r}.  The set T of v != 0 in O^n with Tr A[v] <= e^{2r} has at most
+  (1 + 2 e^r)^N elements, N = nm (balls of radius 1/2 in the Z-lattice (O^n, Tr A) of
+  minimum 1), and a perfect form is determined by its minimal vectors, a subset of T.
+  (2) Unfolding.  Let F be a fundamental domain.  The integral over F of the number of
+  perfect forms in U(x) equals the sum over the classes [P] of v(r)/|Aut(P)/{+-1}| (the
+  stabiliser of the class of a form of minimum 1 is Aut(P)), and by (1) it is at most
+  M vol(GL_n(O) \ X~).
+  (3) |Aut(P)| is bounded in terms of N: an automorphism permutes the minimal vectors,
+  which span K^n and number at most 3^N, so |Aut(P)| <= 3^(Nn).  []
+  So the upper bound is a statement of local finiteness: no ball of fixed size contains
+  more than boundedly many perfect forms, however deep in a cusp.  The constant
+  (2^((1 + 2 e^r)^N) 3^(Nn) / (2 v(r))) is far from the truth and was not optimised.  For
+  n = 1 it gives n_K <= C(m) Reg_K, in agreement with the unary census (mu/Reg <= 0.95 for
+  cubic fields) and the upper half of the regulator sandwich.
+* **PROVED** (order of magnitude; citations as above).  For n >= 2 and K totally real of
+  degree m:  c(n, m) vol <= N_n(K) <= C(n, m) vol, vol = vol(GL_n(O_K) \ X~), which is
+  D^((n^2-1)/2) Reg_K zeta_K(2) ... zeta_K(n) up to constants [REF?: covolume formula].  In
+  particular the rank-2 volume law of section 3 holds:
+  zeta_K(-1) Reg_K / 250 <= n_2(K) <= C zeta_K(-1) Reg_K for every real quadratic field,
+  with an absolute C that has not been computed (the census has n_2/(zeta_K(-1) Reg_K)
+  between 13.7 (D = 12) and 125 (D = 5), and between 30.2 and 35.7 for D > 200).  **CONJECTURE** (new, from
+  the data): n_2(K)/(zeta_K(-1) Reg_K) tends to a limit near 33 as D grows; equivalently the
+  mean weighted cone volume tends to about 2.4.
 * **Data** (same file; volumes to about 2%).  Cone volumes over the whole census: median
   1.65, 99% quantile 19.3, maximum 69.3 (d = 83, a cone with 12 cusps and 12 minimal vectors,
   i.e. of D_4 type); 72% of the cones are simplicial with 6 distinct cusps (mean volume
@@ -585,8 +617,7 @@ top cells; the identities below are positive.
   10 for the fields with Reg > 5, well below L_K (8.3 against 12.1 for d = 94, where
   4 Reg = 61).  In the census single fibres reach 4 Reg in the fields with eps of size
   sqrt D, where 4 Reg is about 2 log D (numerical).  **CONJECTURE**: fibres, and single cone
-  volumes, are not bounded by an absolute constant; the mean is (PROVED above).  The upper half of the volume law (n_2 << zeta_K(-1) Reg) would
-  need a lower bound for typical cone volumes and is not approached by these arguments.
+  volumes, are not bounded by an absolute constant; the mean is (PROVED above).
 * **PROVED** (unary analogue, classical: Shintani's method on the Voronoi fan).  For a
   totally real field of degree m the cones C_alpha = cone{x^2} of the perfect unary forms
   modulo E^2 are a fundamental domain for E^2 in the totally positive orthant.  Hence
