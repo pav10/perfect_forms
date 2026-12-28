@@ -363,6 +363,35 @@ def test_haar_cones():
     assert w.min() > 0 and 2 < w.mean() < 9, w.mean()
 
 
+def test_q_mass_formula():
+    """FINDINGS section 11 (perfect forms over Q).  V_2 = pi/9, V_3 = zeta(3)/24; the proved
+    bounds (1/2) n^2 log n - 2.112 n^2 <= log p_n <= (5/4) n^2 log n hold for the known p_n and
+    have the stated asymptotics; Monte Carlo cone volumes mu(C_A2) = 2 pi/3 and
+    mu(C_A3) = zeta(3) (the mass formula for n = 2, 3; skipped without scipy)."""
+    import math
+    try:
+        import scipy                                   # noqa: F401
+    except ImportError:
+        print('    (scipy missing: skipped)')
+        return
+    sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'analysis'))
+    import q_bounds
+    z3 = 1.2020569031595942
+    assert abs(math.exp(q_bounds.log_V(2)) - math.pi / 9) < 1e-12
+    assert abs(math.exp(q_bounds.log_V(3)) - z3 / 24) < 1e-12
+    for n, p in q_bounds.KNOWN.items():
+        assert q_bounds.log_lower(n) <= math.log(p) <= q_bounds.log_upper(n), n
+        assert q_bounds.log_upper(n) <= q_bounds.log_van_woerden(n) or n == 1, n
+    L = 1000 ** 2 * math.log(1000)
+    assert -2.113 < (q_bounds.log_lower(1000) - L / 2) / 1000 ** 2 < -2.112
+    assert -0.58 < (q_bounds.log_upper(1000) - 5 * L / 4) / 1000 ** 2 < -0.57
+    sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'analysis', 'q_cones'))
+    import volfinal
+    for name, exact in (('A2', 2 * math.pi / 3), ('A3', z3)):
+        r = volfinal.run(name, 400000, 0.15, 11, reps=10)
+        assert abs(r['mu'] - exact) < 4 * r['se_iid'] + 1e-3 * exact, (name, r['mu'], r['se_iid'])
+
+
 def test_leibak_porter_ling_and_yasaki():
     """Leibak--Porter--Ling, JTNB 35 (2023), Thm 1.2: for real quadratic K = Q(sqrt d),
     n_K = 1 iff d = m^2+1 (m odd), m^2-1 (m even), m^2+4 (m odd) or m^2-4 (m > 3 odd).
