@@ -87,6 +87,7 @@ python -m engine summary data/census/deg3_D2e4.jsonl.xz
 
 | mass identities (FINDINGS §10) | D = 49: zeta coefficients 0, 0, 1, 3 at 2, 3, 7, 13 from the fan; fields with h+ = 2, h = 2, 3; binary volume identity over Q(sqrt 5) within 4 standard errors; fibre bound |
 | perfect forms over Q (FINDINGS §11) | V_2 = π/9, V_3 = ζ(3)/24; the proved bounds hold for p_1..p_9 and have the stated asymptotics; Monte Carlo μ(C_{A_2}) = 2π/3, μ(C_{A_3}) = ζ(3) (needs scipy, else skipped) |
+| lattice volumes over Q (FINDINGS §13) | the exact ν(P) of all forms with n ≤ 6 satisfy the two-sided bound on Σ ν/|Aut|; Lemma A holds for each stored μ; the n² coefficients tend to −3.1000 and −3.1000 + log 2 (needs scipy, else skipped) |
 | limit object (FINDINGS §10) | squares of any 7 minimal vectors of D_4 independent; block-perfect form of random lattices has 6 minimal vectors, identity in its cone (needs scipy, else skipped) |
 | binary forms over Q(sqrt d) vs Gunnells--Yasaki Table 1 (`--slow`: all D <= 44) | identical class counts (2, 2, 3, 9, 34, 16, 22, 30, 39, 149, 97, 52, 144, 66); Leibak's 22 classes over Q(sqrt 6); edge balance and mass formula |
 | real quadratic, d < 400: Leibak--Porter--Ling Thm 1.2, Yasaki Thm 5.1 and Cor. 3.1 | n_K = 1 exactly for the types T1--T4; l_d/2 <= n_K <= l_d; 2 or 3 minimal vectors per form |
@@ -154,6 +155,12 @@ Results so far are in [`analysis/FINDINGS.md`](analysis/FINDINGS.md) §3.
   the Voronoi cone of a perfect form over Q (forms in `analysis/q_cones/vol.py`, n ≤ 6);
   `analysis/q_cones/sample_cones.py n M seed OUT.json`: cones met by random lattices;
   `analysis/q_cones/analyze.py [DIR]`: the mass formula check over Q from the stored results.
+* `analysis/q_volume_mass.py`: the lattice volumes ν(P) of the Voronoi cones over Q (FINDINGS §13):
+  bounds on Σ ν/|Aut| and the check on the stored n ≤ 6 data.
+* `analysis/q_gap/`: experiments of FINDINGS §13 (needs python-flint; exact ν of large cones
+  also needs Normaliz).  `mass_sample.py` (perfect forms whose cones contain Haar-random Gram
+  matrices), `walk2.py` (walks on the Voronoi graph), `voronoi.py` (Voronoi's algorithm, n ≤ 7),
+  `descent.py`, `mu_simp.py`, `hecke_bulk.py` (the `hecke_b*` samples); `analyze.py` rebuilds the tables of §13 from `data/derived/q_gap/`.
   Numerical; needs `scipy`.
 * `analysis/haar_cones.py OUT N [--p P] [--samples S] [--seed SEED] [--jobs J]`: the limit
   object of FINDINGS §10: for N random lattices of R^4, the block-perfect form whose cone
@@ -196,6 +203,7 @@ Results so far are in [`analysis/FINDINGS.md`](analysis/FINDINGS.md) §3.
 | `data/derived/minkowski_voronoi_deg3_D2e4.jsonl.xz` | (V, E, F) of the Minkowski--Voronoi complex mod units and the number `V_degenerate` of degenerate minimal triple classes, all 832 cubic fields with D <= 20000 |
 | `data/derived/cone_volume_deg2.jsonl.xz` | per class of the binary census: Monte Carlo volume of the Koecher cone (50,000 points, standard error), cusps, largest sampled fibre; per field: both sides of the volume identity and the fibre bound L_K |
 | `data/derived/q_cone_volumes/` | perfect forms over Q, n ≤ 6: μ(C_P) per form (`res/`, `res_extra/`: 2·10^7 samples in 20 replicates, Gram matrix, |Aut|, triangulation size) and the cones met by random lattices (`samp*.json`) |
+| `data/derived/q_gap/` | perfect forms over Q, n ≤ 16: Gram matrix, h, s = |Min|/2, ν or bounds, for the forms with n ≤ 7, mass-typical samples (`mass_n*`, `hecke_b*`), simplicial walk forms (`walk*`, `descent_*`) and Monte Carlo μ (`mu_simp_n*`); NUMERICAL, not CERTIFIED |
 | `data/derived/haar_cones.jsonl.xz` | 60,000 random lattices of R^4: number of minimal vectors of the block-perfect form at the identity, Monte Carlo volume of its cone (20,000 points), largest fibre |
 | `data/derived/fibre_average_deg2.jsonl.xz` | 19 fields: inequalities of the balanced-point argument on sampled points, proportion of good points, mean number of short vectors against Siegel's formula |
 | `data/derived/porter_mendelsohn_deg{2,3}_D1e5.jsonl.xz` | n_K against the Porter--Mendelsohn bound (covering radius numerical, 6 digits) |
@@ -213,7 +221,8 @@ Results so far are in [`analysis/FINDINGS.md`](analysis/FINDINGS.md) §3.
 | B2: cubic census | D <= 10^5 done (4804 fields, analysis/FINDINGS.md); D <= 10^6 needs a go-ahead |
 | B1: real quadratic census | D <= 10^5 done (30,394 fields): LPL Thm 1.2 and Yasaki Thm 5.1 confirmed in every field; d <= 200000 squarefree (121,580 fields) done: Yasaki's total of 10,732,735 perfect forms reproduced exactly |
 | H1: binary forms | additive normalisation: census of all squarefree d <= 100 (126,321 classes, certified); Gunnells--Yasaki Table 1 reproduced except D = 184 (4308 vs 4306, ERRATA); rank-2 conjectures in analysis/FINDINGS.md section 3 |
-| perfect forms over Q | mass formula Σ μ(C_P)/|Aut| = V_n PROVED (given the Minkowski–Siegel value) and checked numerically for n ≤ 6 (0.01–0.08%); PROVED (1/2) n² log n − 2.112 n² ≤ log p_n ≤ (5/4) n² log n − 0.58 n² (before: Moshchevitin's 1/2 for extreme forms, van Woerden's 5/2); FINDINGS §11 |
+| perfect forms over Q | mass formula Σ μ(C_P)/|Aut| = V_n PROVED (given the Minkowski–Siegel value) and checked numerically for n ≤ 6 (0.01–0.08%); PROVED (1/2) n² log n − 2.112 n² ≤ log p_n ≤ (5/4) n² log n − 0.58 n² (the exponent 1/2 was known from Moshchevitin's extreme forms, which are perfect; the n² constant and the upper constant 5/4 are new, van Woerden had 5/2); FINDINGS §11 |
+| gap 1/2 ≤ c ≤ 5/4 over Q | not closed.  PROVED: (1/2)d_n^N ≤ Σ ν(P)/|Aut| / (N!V_n) ≤ (4d_n)^N, d_n → 1/(2πe), for the lattice volumes ν(P) of the Voronoi cones; c ∈ [3/4 − k₊, 3/4 − k₋] with k = log(ν/h^N)/(n² log n) (max over the mass-carrying forms, min over all); c ≥ 3/4 if the mass-carrying forms have polynomially many minimal vectors.  NUMERICAL: they do for n ≤ 16.  CONJECTURE: ν ≥ (h/C)^N for all perfect forms, which gives c ≤ 3/4; FINDINGS §13 |
 | unary limit | CONJECTURE (proof sketch via Duke, ELMV): n_K/Reg_K → κ_m along h_K = 1 for m = 2, 3; κ_2 = 0.667, κ_3 = 0.957 (random lattices); quadratic census 0.668 (converged), cubic census 1.06 at D ≈ 10^5 (decreasing); FINDINGS §12 |
 | mass formulas | binary volume identity PROVED and checked numerically on the whole binary census; PROVED order of magnitude for rank n >= 2 over totally real K: c(n, m) vol <= N_n(K) <= C(n, m) vol, vol = vol(GL_n(O_K) \ X) of order D^((n^2-1)/2) Reg_K; in particular zeta_K(-1) Reg_K/250 <= n_2(K) <= C zeta_K(-1) Reg_K (C not computed); limit of the ratio: CONJECTURE with a proof sketch (equidistribution of the lattices g O_K^2 in the space of lattices of R^4, via Mozes--Shah; an independent referee pass found no gap, write-up pending), numerically 35.5 ± 0.2; effective rate and general (n, m): FINDINGS §10 (hypothesis needed for composite m); literature compared (FINDINGS §10: no source found for the two-sided bound; closest are arXiv:2105.00593, 2611.06300, 2507.05792); unary partial zeta check (FINDINGS §10); multiplicative version open |
 | sails link (cubic) | D <= 10^5 done (analysis/FINDINGS.md §1): three hulls, Minkowski--Voronoi complex (V, E, F) = (2 ell, 3 ell, ell) |

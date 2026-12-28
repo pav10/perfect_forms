@@ -363,6 +363,37 @@ def test_haar_cones():
     assert w.min() > 0 and 2 < w.mean() < 9, w.mean()
 
 
+def test_q_volume_mass():
+    """FINDINGS section 13.  The exact lattice volumes nu(P) of all perfect forms with n <= 6
+    (stored triangulations) satisfy (1/2) d_n^N <= sum nu/|Aut/{+-1}| / (N! V_n) <= (4 d_n)^N,
+    Lemma A mu(C_P) >= (n/h)^N nu/N! holds for each stored mu, and the n^2 coefficients of the
+    two bounds tend to -3.1000 and -3.1000 + log 2 (skipped without scipy)."""
+    import math, glob, json
+    try:
+        import scipy                                   # noqa: F401
+    except ImportError:
+        print('    (scipy missing: skipped)')
+        return
+    sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'analysis'))
+    import q_volume_mass as qv
+    for n in range(2, 7):
+        lo, hi = qv.log_bounds(n)
+        s = qv.log_sum_nu(n)
+        assert lo <= s <= hi, (n, lo, s, hi)
+    res = os.path.join(os.path.dirname(HERE), 'data', 'derived', 'q_cone_volumes', 'res')
+    for f in glob.glob(os.path.join(res, '*.json')):
+        r = json.load(open(f))
+        n = r['n']; N = n * (n + 1) // 2
+        logh = math.log(r['min']) - math.log(r['det']) / n
+        lhs = N * (math.log(n) - logh) + math.log(r['sum_absdet']) - math.lgamma(N + 1)
+        assert lhs <= math.log(r['mu']), (r['name'], lhs, math.log(r['mu']))
+    n = 10000
+    lo, hi = qv.log_bounds(n)
+    L = 1.25 * n * n * math.log(n) + 1.25 * n * math.log(n)
+    assert abs((lo - L) / n ** 2 + 3.1000) < 2e-3
+    assert abs((hi - L) / n ** 2 + 3.1000 - math.log(2)) < 2e-3
+
+
 def test_q_mass_formula():
     """FINDINGS section 11 (perfect forms over Q).  V_2 = pi/9, V_3 = zeta(3)/24; the proved
     bounds (1/2) n^2 log n - 2.112 n^2 <= log p_n <= (5/4) n^2 log n hold for the known p_n and
