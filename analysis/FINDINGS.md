@@ -609,8 +609,8 @@ top cells; the identities below are positive.
   zeta_K(-1) Reg_K / 250 <= n_2(K) <= C zeta_K(-1) Reg_K for every real quadratic field,
   with an absolute C that has not been computed (the census has n_2/(zeta_K(-1) Reg_K)
   between 13.7 (D = 12) and 125 (D = 5), and between 30.2 and 35.7 for D > 200).  The ratio
-  n_2(K)/(zeta_K(-1) Reg_K) has a limit (PROVED below, "equidistribution"; a conjecture
-  when this paragraph was written); the limit is about 35.7 (numerical).
+  n_2(K)/(zeta_K(-1) Reg_K) has a limit (CONJECTURE, with a proof sketched below,
+  "equidistribution"); the limit would be 35.5 +- 0.2 (numerical).
 * **Data** (same file; volumes to about 2%).  Cone volumes over the whole census: median
   1.65, 99% quantile 19.3, maximum 69.3 (d = 83, a cone with 12 cusps and 12 minimal vectors,
   i.e. of D_4 type); 72% of the cones are simplicial with 6 distinct cusps (mean volume
@@ -655,8 +655,9 @@ top cells; the identities below are positive.
   distribution of w_P for a uniformly chosen class converges weakly, then
   n_2(K)/(zeta_K(-1) Reg_K) = 8 pi^2/(mean of w_P) converges, to 8 pi^2 over the mean of the
   limit law, which is finite (uniform integrability) and positive (the means are
-  >= 8 pi^2/C by the upper bound).  Weak convergence is proved in the next items, which
-  also give the limit of the ratio directly.
+  >= 8 pi^2/C by the upper bound).  Weak convergence follows from the equidistribution
+  statement below (proof sketched, CONJECTURE until written out), which also gives the limit
+  of the ratio directly.
 * **Data** (same Monte Carlo volumes; numerical).  The proved tail bound is far from the
   truth at the scale of the census: it is below 1 only for B > (A/2) log(2 pi^2), about
   9950, while the largest cone has volume 69.  Observed, for the 19 fields with D > 200:
@@ -673,8 +674,10 @@ top cells; the identities below are positive.
   invariant probability measure of the closed orbit H L_K, L_K = O_K^2 rescaled,
   H = {(g_1, g_2) in GL_2(R)^2 : |det g_1 det g_2| = 1}.  Everything in this section
   (cones, weights, numbers of perfect forms in a ball) is a function of L(Q) alone.
-* **PROVED** (equidistribution; given the cited theorems, proof in outline, not yet written
-  in full or read by a second person).  mu_K converges weakly to m as D_K -> infinity: the
+* **CONJECTURE** (equidistribution; proof sketched here.  An independent referee pass,
+  27 December 2026, found no fatal error and no serious gap, and listed the minor points
+  collected under "Referee check" below; the statement stays a CONJECTURE until the proof is
+  written out in full, rule 2.)  mu_K converges weakly to m as D_K -> infinity: the
   lattices of the binary forms over O_K become equidistributed among all lattices of R^4.
   *Proof.*  (i) *No escape of mass.*  By the mean value bound used for the lower bound,
   mu_K{L : min L < theta} <= (pi^2/4) theta^2 for all K, so every weak limit nu of the
@@ -737,8 +740,8 @@ top cells; the identities below are positive.
   continuously).  The lattices with a block automorphism other than +-1 fixing a positive
   block form form a closed null set.  N_r <= 2^((1 + 2 e^r)^4) on all of X_4 (the proof of
   the upper bound uses nothing about K).
-* **PROVED** (limit of the ratio and of the cone-weight distribution; consequence of the two
-  items above).  Let rho = E_m[N_r]/v(r) (independent of r; the intensity of vertices of
+* **CONJECTURE** (limit of the ratio and of the cone-weight distribution; follows from the
+  equidistribution statement and the genericity lemma above by the argument given here).  Let rho = E_m[N_r]/v(r) (independent of r; the intensity of vertices of
   R(L) for a random lattice).  Then, as D_K -> infinity,
       n_2(K) / (8 pi^2 zeta_K(-1) Reg_K)  ->  rho,
   the proportion of classes with Aut(P) != +-1 and the proportion of classes with more than
@@ -762,7 +765,11 @@ top cells; the identities below are positive.
   for each the vertex P(L) by linear programming and W(L) by Monte Carlo (20,000 points,
   median relative error 5%).  59,999 vertices have exactly 6 pairs of minimal vectors and
   the identity in their cone.  Result: rho = E[1/W] = 0.4515 +- 0.0021, i.e.
-      lim n_2(K)/(zeta_K(-1) Reg_K) = 8 pi^2 rho = 35.65 +- 0.17   (statistical error only).
+      lim n_2(K)/(zeta_K(-1) Reg_K) = 8 pi^2 rho = 35.65 +- 0.17   (statistical error only),
+  **corrected** (referee check): each W carries a Monte Carlo error of about 5%, and the mean
+  of 1/W is biased upward by about E[se^2/W^3] = 0.00175 (Jensen); batch means give a
+  standard error of 0.0025 (the lower tail P(W < e) ~ e^2.4 makes Var(1/W) barely finite).
+  Corrected value: rho = 0.4497 +- 0.0025, 8 pi^2 rho = 35.5 +- 0.2.
   Census: n_2/(8 pi^2 zeta Reg) is 0.40 to 0.45 for 300 < D <= 380, rising.  Quantiles
   10/25/50/75/90/99% of w_P: predicted (F) 0.493, 0.912, 1.579, 2.646, 4.137, 13.5;
   census classes with 250 < D <= 400 (82,921 cones): 0.526, 0.905, 1.604, 2.680, 4.278,
@@ -774,11 +781,69 @@ top cells; the identities below are positive.
   Short vectors (data/derived/fibre_average_deg2.jsonl.xz): P(min >= theta D^(1/2)-scaled)
   for theta = 0.27, 0.5, 0.7 is 0.841, 0.532, 0.251 for random lattices (20,000 lattices)
   and 0.848, 0.541, 0.249 for d = 94 (D = 376), 0.858, 0.565, 0.286 for d = 82.
+* **Referee check** (27 December 2026; independent referee pass; to be built into the
+  write-up).  Verified: the setting (Stab_H(L_K) = GL_2(O_K) is a lattice in H, mu_K is
+  the Haar average of the mu_{K,c} over (R/Reg Z) x finite; each mu_{K,c} is ergodic for
+  every unipotent one-parameter subgroup by irreducibility and Howe--Moore, which should be
+  cited instead of "Moore"); Theta is A-invariant and every mu in supp Theta is a limit of
+  mu_{K_i,c_i}; the list of intermediate Lie algebras (checked by machine: n^+ and n^- are
+  absolutely irreducible and isomorphic as h'-modules, the other submodules are the graphs
+  W_c, h' + W_c = sp(omega_1 + lambda omega_2) with c = -1/lambda, h' + a + W_c and
+  h' + n^+ + n^- generate sl_4, h' + a + n^+ is not unimodular, nothing is missing); the
+  exclusion of h' + n^+- and of the Sp family; the genericity lemma (every 7 of the 12
+  minimal pairs of D_4 have independent squares, A_4's 10 are independent, the map
+  g -> (|g n_j|^2) is a submersion); haar_cones.py (Hecke sampling, LP, LP-duality test,
+  measure conventions; an independent simplex-integral computation of one cone gave
+  1.0193 +- 0.0035 against 1.018 +- 0.0005).  Points to fix: (1) F contains H' by
+  Gorodnik--Oh Thm 6.2(2) with generic points x z_i, z_i -> e; say so.  (2) theta bounds
+  the squared length: mu_K{min |x|^2 <= theta} <= (pi^2/4) theta^2, and the mean value
+  holds for every mu_{K,c}, so every mu in supp Theta has no mass at infinity (this alone
+  excludes h' + n^+-; recurrence is needed only for the Sp family).  (3) h' + a is excluded
+  directly by Mozes--Shah (no torus quotient); in the h' case the sentence should read: the
+  orbit volumes would stay bounded, but vol(SL_2(R)^2/SL_2(O_K)) = 8 pi^2 zeta_K(-1)
+  -> infinity.  (4) quantifiers: the conclusion uses Theta-almost every mu (recurrent and in
+  the support), and every subsequence has the limit m.  (5) a Fubini step for the radius r.
+  (6) cone-volume continuity also needs the block projections of the 6 minimal vectors to
+  be non-zero and pairwise non-parallel (true off countably many proper subvarieties).
+  (7) "closed null set" is wrong as stated; replace by: the integrand is locally 0 near
+  m-almost every lattice (automorphisms of vertices in the r-ball are bounded and
+  eventually constant).  (8) rho = E_m[1/W] needs uniform integrability of 1/W:
+  E_{mu_K}[1/W; W < delta] <= #{classes with w_P < delta}/V_K, with limsup <= rho F((0, delta]).
+  Also: Einsiedler--Margulis--Venkatesh's effective theorem assumes a trivial centraliser
+  (their section 1.2(3)); here the centraliser of h' is a.
+* **Effectiveness** (literature check, 27 December 2026).  Not applicable: Einsiedler--
+  Margulis--Venkatesh (arXiv:0708.4040, Thm 1.3: trivial centraliser), Einsiedler--Margulis--
+  Mohammadi--Venkatesh (arXiv:1503.05884, Thm 1.5: maximal subgroups), Aka--Einsiedler--Li--
+  Mohammadi (arXiv:1607.08464, Thm 1.1: SL_k x SL_l in SL_(k+l), (k, l) = (2, 2) excluded
+  because of the symplectic intermediate groups).  Applicable: A. Wieser, arXiv:2407.12760v2,
+  Thm 1.2 (no centraliser assumption; error << D^-delta minht S_d(f), D a lower bound for
+  the discriminants of the proper intermediate orbits, delta not explicit) [theorem read by
+  the agent that checked effectiveness, not by a second reader].  Applied to each slice
+  H' c L_K (the only intermediate Q-groups are Res SL_2 and Sp(Tr lambda det), lambda in
+  K^x; minht is bounded by the mean value bound) and averaged over c, it should give the
+  rate O(1/Reg_K + D^-delta') (CONJECTURE: two discriminant estimates are not done).
+  HEURISTIC: the 1/Reg_K term is genuine (the Humbert slices lambda = +-1/sqrt D deviate from
+  Haar over a window of width O(1) in the unit direction), so the ratio would be
+  8 pi^2 rho + kappa_Sp/Reg_K + ..., and no rate better than 1/log D would hold for all
+  fields; the 64 fields of the census cannot detect this term.
+* **Scope** (rank n, degree m; agent analysis, 27 December 2026, proof sketches).  For
+  n >= 3 the intermediate groups between SL_n(R)^m and SL_nm(R) are block groups and groups
+  with unipotent radicals (no Sp or SO types); for n = 2 Sp-type blocks occur as well.  The
+  Q-groups containing Res_K SL_n are the Res_{k/Q} SL_{n[K:k]} for subfields k of K (and Sp
+  types for n = 2); no parabolic types (commutant argument).  **Correction**: for composite m
+  a fixed subfield Q != k != K is excluded neither by orbit-volume growth nor by recurrence
+  (A normalises Res_{k/Q} SL_{n[K:k]}(R), so the orbit of O_K^n stays in a fixed orbit of
+  O_k-lattices).  CONJECTURE (proof sketch of the same standard as above): for n >= 2,
+  mu_{K_i} -> Haar if D_{K_i} -> infinity and (H) every number field k != Q lies in only
+  finitely many K_i; (H) is automatic for m prime.  The limit N_n(K)/vol -> rho_{n,m} needs
+  in addition the genericity lemma, proved only for (n, m) = (2, 2).  The two-sided bound
+  c vol <= N <= C vol needs no hypothesis.
 * **Open after this.**  A closed formula for rho (it is the density of vertices of the
   Ryshkov polyhedron of a random lattice relative to the block forms; no formula is known
-  to us); a rate of convergence (the argument is not effective); the same for rank n and
-  degree m (the list of intermediate groups is longer); whether the equidistribution
-  statement is in the literature in this form (not found; not searched systematically).
+  to us); the full write-up of the equidistribution proof with the referee points; the two
+  discriminant estimates for the rate; the genericity lemma for general (n, m); whether
+  the equidistribution statement is in the literature in this form (not found; not searched
+  systematically).
 * **Literature** (search of 24 December 2026: web search and arXiv, statements read in the
   arXiv sources; MathSciNet and zbMATH were not available, so this is not exhaustive).  No
   source was found that states the two-sided bound N_n(K) comparable to
@@ -825,3 +890,167 @@ top cells; the identities below are positive.
   additive cones are not indexed by the multiplicative perfect forms, so a mass formula
   needs a decomposition of the Hilbert modular surface attached to those forms.  Nothing is
   claimed.
+
+## 11. Perfect forms over Q: the mass formula and the number p_n
+
+Setting.  P_n = positive definite real n-ary forms, N = n(n+1)/2, p_n = number of
+GL_n(Z)-classes of perfect forms.  For a cone C in P_n let mu(C) = Lebesgue measure
+(coordinates q_ij, i <= j) of {Q in C : det Q <= 1}.  mu is invariant under GL_n(R)
+(Q -> g Q g^T multiplies Lebesgue measure by |det g|^(n+1) and det by (det g)^2; rescaling
+by |det g|^(-2/n) restores det <= 1 and divides by |det g|^(n+1)).  V_n = mu(a fundamental
+domain of GL_n(Z)/{+-1}) = (2/(n+1)) prod_{k=2}^n zeta(k) Gamma(k/2) pi^(-k/2)
+(Minkowski--Siegel [REF?: Siegel, Trans. AMS 1936, not read]; checked: quadrature of the
+reduced domain for n = 2 gives pi/9 to 1e-12, and the mass formula below for n <= 6).
+log V_n = (1/4) n^2 log n - ((3/2 + log 2 pi)/4) n^2 - (1/4) n log n + O(n) (Stirling).
+Work of 27--28 December 2026: a literature check, four analyses and an independent referee
+pass, checked here; scripts analysis/q_bounds.py and analysis/q_cones/, data
+data/derived/q_cone_volumes/.
+
+* **PROVED** (mass formula over Q, given the value of V_n).
+      sum over P mod GL_n(Z) of mu(C_P)/|Aut(P)/{+-1}| = V_n,
+  C_P = cone{v v^T : v in Min P}.  *Proof.*  The Voronoi cones of the perfect forms tile
+  P_n (Voronoi), GL_n(Z)/{+-1} permutes them with stabiliser Aut(P)/{+-1}, and mu is
+  invariant.  []  Exact values: mu(C_{A_2}) = 2 pi/3 = 6 V_2 (exact integration), and the
+  formula gives mu(C_{A_3}) = 24 V_3 = zeta(3) (Monte Carlo 1.20243(31); C_{A_3} is the cone
+  of Laplacians of K_4 and mu(C_{A_3}) = (1/6) of the integral of the Kirchhoff polynomial
+  of K_4 to the power -2 over the simplex, compare the Feynman period 6 zeta(3) of K_4
+  [REF?]).  Not found stated in the literature (search of 27 December 2026; the nearest are
+  van Woerden's and Moshchevitin's one-sided Euclidean inequality and the Euler
+  characteristic identity of Elbaz-Vincent--Gangl--Soule, arXiv:1001.0789, section 4.5).
+* **Numerical** (analysis/q_cones/; forms found by LP on random lattices and classified by
+  qfisom, recovering p_4, p_5, p_6 = 2, 3, 7; placing triangulations; exact radial
+  integration and importance sampling; 2e7 samples per form in 20 replicates).
+  sum mu(C_P)/|Aut(P)/{+-1}| divided by V_n: 1.00005(12), 1.00031(26), 0.99976(31),
+  1.00035(28), 1.00079(43) for n = 2, ..., 6 (z = 0.5, 1.2, -0.8, 1.3, 1.8; the weights have
+  heavy tails for n = 5, 6, so the last error bars may be a little optimistic).  Share of
+  V_n per form: n = 4: D_4 0.734, A_4 0.265; n = 5: D_5 0.976, A_5^3 0.013, A_5 0.012;
+  n = 6: E_6 0.897, D_6 0.081, the form with 22 pairs of minimal vectors 0.011, E_6^* 0.007,
+  the forms with 21 pairs 0.006 and 0.0007, A_6 0.00007.  Random lattices land in each cone
+  with the predicted probability (|z| < 2), and V_n E[|Aut/{+-1}|/W] estimates
+  p_4, p_5, p_6 as 2.004(3), 3.05(4), 6.8(5).  At small n the mass sits on one cone and
+  says nothing about p_n: V_n divided by the largest weight is 1.36, 1.02, 1.12 for
+  n = 4, 5, 6, and log p_n/(n^2 log n) is 0.07 for n = 8 and 0.12 for n = 9
+  (p_9 = 2,237,251,040: Dutour Sikiric--van Woerden, arXiv:2508.20719, Theorem 1).
+* **PROVED** (simplex formula and Jensen bound).  For x_1, ..., x_N in R^n with linearly
+  independent x_i x_i^T, W the N x N matrix of their coordinates q_ij,
+      mu(cone{x_i x_i^T}) = (|det W|/N!) E_u[det(sum u_i x_i x_i^T)^(-(n+1)/2)]
+  (u uniform on the simplex), and since det^(-(n+1)/2) is convex,
+      mu(cone{x_i x_i^T}) >= (N^N/N!) |det W| det(sum x_i x_i^T)^(-(n+1)/2).
+  *Proof.*  Q = s u, dQ = |det W| s^(N-1) ds du, integrate s up to det(sum u_i x_i x_i^T)^(-1/n)
+  and use N/n = (n+1)/2; Jensen at the barycentre.  []  The Jensen bound is tight up to
+  e^(O(n)) in the examples: log mu(C_{A_n}) - log(Jensen) = 0.88, 1.55, 2.18, 2.79, 3.41,
+  4.01 for n = 2, ..., 7 (numerical).
+* **PROVED** (upper bound).  For every perfect form P with min P = 1,
+      mu(C_P) >= (n^N/N!) |det W| gamma(P)^(-N) >= 1/N!,      gamma(P) = (det P)^(-1/n),
+  and therefore
+      p_n <= 3^(n^2) N! V_n,      log p_n <= (5/4) n^2 log n - 0.58 n^2 + o(n^2).
+  *Proof.*  Take N minimal vectors x_i of P with independent squares (perfection) and
+  A = sum x_i x_i^T.  Then tr(PA) = N, so det(P) det(A) <= (N/n)^n (AM-GM for the
+  eigenvalues of P^(1/2) A P^(1/2)), and the Jensen bound gives
+  mu(C_P) >= (N^N/N!) |det W| (N/n)^(-N) det(P)^((n+1)/2) = (n^N/N!) |det W| gamma(P)^(-N).
+  W is an integral non-singular matrix, so |det W| >= 1; gamma(P) <= gamma_n <= 4 omega_n^(-2/n)
+  (balls of radius 1/2 around the lattice points are disjoint) <= n for all n (checked for
+  n < 5000; asymptotically 2n/(pi e)).  So mu(C_P) >= 1/N!.  The mass formula gives
+  p_n <= N! max |Aut(P)/{+-1}| V_n, and a finite subgroup of GL_n(Z) embeds in GL_n(F_3)
+  (the kernel of reduction mod 3 is torsion-free), so |Aut(P)| < 3^(n^2).  The asymptotics
+  are those of log N! + log V_n (analysis/q_bounds.py).  []
+  Comparison: van Woerden's bound (arXiv:1901.04807, Theorem 3.1) has leading constant 5/2
+  (from its exact formula: +1 from the simplex factor, +2 from bounding the norms of the
+  vertices after reduction, -1/2 from the slice volume); our bound replaces the norm bound
+  by the invariance of mu.  Numerically log10 of the bounds at n = 8: ours 64.8, van
+  Woerden's 135.2 (p_8 = 10916).  Moshchevitin (arXiv:2610.07375, eq. (6), (9), read by the
+  literature agent only) quotes 5/2 as the best known upper constant.  No prior statement
+  of a constant below 5/2 was found.
+* **PROVED** (lower bound; given V_n and Siegel's mean value theorem, Gargava--Serban--
+  Viazovska arXiv:2308.15275 Theorem 4 with K = Q).
+      p_n >= V_n N!/(2 (4n)^N Gamma_n((n+1)/2)),      Gamma_n(s) = pi^(n(n-1)/4) prod_{j<n} Gamma(s - j/2),
+  so log p_n >= (1/2) n^2 log n - 2.1121 n^2 + O(n) (the n log n terms cancel; the bound
+  exceeds 1 from n = 70 on).  *Proof.*  (i) For Q in C_P (min P = 1) and S = Q^-1 with
+  minimum m(S) and h(S) = m(S)/(det S)^(1/n): write Q = sum lambda_v v v^T over v in Min P;
+  then n = tr(SQ) = sum lambda_v S[v] >= m(S) tr(PQ), so tr(PQ) <= n/m(S); with
+  det P >= gamma_n^-n the AM/GM ratio of the eigenvalues of PQ is <= gamma_n/h(S); also
+  h(P) = (det P)^(-1/n) >= h(S) (GM <= AM).  (ii) Siegel: for a Haar-random lattice of
+  covolume 1 the expected number of non-zero vectors of squared length < omega_n^(-2/n) is
+  1, so h(S) >= omega_n^(-2/n) on a set G of at least half of the quotient (vectors come in
+  pairs; S = Q^-1 is Haar-distributed when Q is).  On G the AM/GM ratio is <= 4, by
+  gamma_n <= 4 omega_n^(-2/n).  (iii) By invariance mu(C_P cap G) <= mu{Q : AM/GM(eig Q) <= 4}
+  <= Lebesgue{Q >= 0 : tr Q <= 4n} = (4n)^N Gamma_n((n+1)/2)/N!, using
+  integral of e^(-tr Q) dQ = Gamma_n((n+1)/2) = N! vol{tr Q <= 1}.  (iv) Summing over the
+  classes, V_n/2 <= sum mu(C_P cap G)/|Aut(P)/{+-1}| <= #{P : C_P meets G} (4n)^N Gamma_n/N!.  []
+  Comparison: Moshchevitin (arXiv:2607.04239, Theorem 1) proves E_n >= exp((1/2) n^2 log n -
+  O(n^2)) for extreme forms (a stronger kind of form), with constant -(1/2) log(25 pi e) =
+  -2.68 in the O(n^2) (reading of the literature agent).  The bound here recovers his
+  exponent for perfect forms with a better n^2 constant (-1.77 or -1.70 with the Blichfeldt
+  or Kabatiansky--Levenshtein bound on gamma_n [REF?: not read]).  The forms it counts are
+  dense: h(P) >= omega_n^(-2/n), about n/(2 pi e).  The method cannot give more than
+  (1/2) n^2 log n: V_n/mu{AM/GM <= C} = e^((1/2 + o(1)) n^2 log n) for every fixed C (a set of
+  forms of bounded shape has mu-volume e^(-(1/4) n^2 log n + O(n^2)), because mu is Lebesgue
+  measure in N, about n^2/2, coordinates).
+* **PROVED** (where the mass sits).  The cones of the forms with h(P) <= s carry at most
+  (1/2) omega_n s^(n/2) V_n of the mass: by (i) above they lie in {Q : h(Q^-1) <= s}, whose
+  share is at most (1/2) omega_n s^(n/2) by Siegel.  So almost all the mass sits on forms
+  with h(P) >= (1 - o(1)) n/(2 pi e).
+* **PROVED** (Moshchevitin's forms and the A_n cone).  Moshchevitin's forms are Gram
+  matrices of superlattices of A_n with the same minimal vectors (reading of two agents of
+  arXiv:2607.04239); so each of their cones is a GL_n(R)-image of C_{A_n} and has
+  mu = mu(C_{A_n}).  The Jensen bound gives mu(C_{A_n}) >= e^(-(1/2) n^2 log n + O(n^2)), and
+  the mass formula with his count gives mu(C_{A_n}) <= e^(-(1/4) n^2 log n + O(n^2)).
+  Consequently at most e^((3/4) n^2 log n + O(n^2)) classes have the minimal vectors of a
+  superlattice of A_n with the same minimal vectors.  Moshchevitin's index
+  p = (n/(25 pi e))^(n/2 + o(n)) gives his forms the Hermite invariant
+  2 p^(2/n)/(n+1)^(1/n) = (4/25 + o(1)) omega_n^(-2/n), so by the previous item they carry at
+  most (1/2)(2/5 + o(1))^n of the mass (given that reading of his construction).
+  Also #{P : gamma(P) <= n^beta} <= e^((1/4 + (1 + beta)/2 + o(1)) n^2 log n) (from the bound
+  mu(C_P) >= (n^N/N!) gamma(P)^(-N)).
+* **Summary.**  log p_n/(n^2 log n) has liminf >= 1/2 and limsup <= 5/4 (both PROVED, given
+  V_n; before: [1/2, 5/2]).  The two bounds come from the two sides of the same identity:
+  the lower bound from an upper bound on the good part of every cone, the upper bound from
+  a lower bound on every cone.  The obstruction to going further is the size of the
+  smallest cones: the route through min mu(C_P) gives at best 1/4 + c', where
+  mu(C_P) >= e^(-c' n^2 log n) for all P; c' >= 1/4 because of the A_n cones (so at best
+  1/2), and c' >= 1/2 (so at best 3/4) if mu(C_{A_n}) = e^(-(1/2) n^2 log n + O(n^2)).
+  HEURISTIC (two agents, independently): if no cone is much smaller than C_{A_n} and
+  mu(C_{A_n}) = e^(-(1/2) n^2 log n + O(n^2)) (suggested by Monte Carlo for n <= 12), then
+  log p_n ~ (3/4) n^2 log n.  CONJECTURE (weak, from random simplices for n = 3, 4): among
+  cones spanned by N rank one integral forms the A_n simplex has the largest mu.
+
+## 12. Unary forms: the limit of n_K / Reg_K
+
+Analysis of 27--28 December 2026 (agent report, checked here on the census).  For perfect
+unary forms the "lattice" is O_K in R^m with the diagonal torus as block group, so the
+relevant orbits are periodic torus orbits in SL_m(R)/SL_m(Z); the mass identity is the
+residue identity of section 10 (sum over the cones modulo units of vol{q in C : prod q_i <= 1}
+= 2^(m-1) Reg_K, checked to 6 digits on 7 cubic fields).
+
+* **CONJECTURE** (proof sketch, agent; equidistribution of packets).  Let n(a) be the number
+  of perfect unary forms on the ideal class a (n(O_K) = n_K) and kappa_m = 2^(m-1) E[1/V],
+  V the weight of the cone containing (1, ..., 1) for a Haar-random lattice of R^m.  Then
+  (1/h_K) sum over a in Cl(K) of n(a)/Reg_K -> kappa_m as D_K -> infinity, for m = 2 (Duke's
+  theorem; effective) and m = 3 (Einsiedler--Lindenstrauss--Michel--Venkatesh, Annals 2011,
+  Thm 1.4, no extra condition for maximal orders of totally real cubic fields; ineffective)
+  [theorem statements read by the agent, not by a second reader].  In particular
+  n_K/Reg_K -> kappa_m along fields with h_K = 1.  For single orbits: m = 2 with
+  Reg_K >= D^(1/2 - eta) (Harcos--Michel as quoted in ELMV's Duke paper, section 1.6,
+  [REF?]); m = 3: liminf n_K/Reg_K >= c rho kappa_3 when Reg_K >= D^rho (ELMV, Duke paper,
+  Cor. 1.7), full convergence being their Conjecture 1.11.  It fails without such
+  conditions: families with n_K = 1 have Reg_K of order log D, so n_K/Reg_K -> 0.
+* **Numerical** (random lattices).  kappa_2 = 0.6672 +- 0.0020 (70,810 lattices),
+  kappa_3 = 0.957 +- 0.009 (20,000 lattices, all vertices simple).  (6 log 3/pi^2 = 0.6679
+  is close to kappa_2; no reason is known, and the closed formula tried does not hold field
+  by field.)
+* **Census** (certified records, data/census/deg2_D1e5.jsonl.xz and deg3_D1e5.jsonl.xz,
+  maximal orders; recomputed for this section).  Mean of n_K/Reg_K over the fields with
+  h_K = 1: quadratic 0.6772 +- 0.0030 (D <= 1e4, 1282 fields), 0.6697 +- 0.0013
+  (1e4 < D <= 3e4, 2123), 0.6681 +- 0.0005 (3e4 < D <= 1e5, 6674): converged to kappa_2.
+  Cubic: 1.194 +- 0.010 (D <= 2e4, 766), 1.091 +- 0.005 (2e4 < D <= 5e4, 1257),
+  1.072 +- 0.003 (5e4 < D <= 9e4, 1727), 1.058 +- 0.006 (9e4 < D <= 1e5, 442): decreasing,
+  still about 10% above kappa_3 (the excess shrinks roughly like D^-0.3, agent's fit).
+  Within h_K = 1 the cubic ratio increases with Reg_K/sqrt D (correlation 0.54), which ELMV
+  implies must die out.  Cubic cone weights (6084 cones, 77 fields with h_K = 1 and all
+  forms simplicial): the lower half of the distribution agrees with the random-lattice law
+  to 1%, the upper tail is lighter (99% quantile 15.0 against 19.6), which accounts for the
+  excess (in the binary case the census tail was heavier).  Over all fields the means are
+  lower (quadratic 0.61, cubic 1.03 to 1.17) and the minima 0.17 to 0.26.
+* **Open.**  The limit kappa_3 against the census at larger D; single-orbit statements;
+  m >= 4 (needs subconvexity for m prime; subfields obstruct for m composite); closed
+  formulas for kappa_m.
