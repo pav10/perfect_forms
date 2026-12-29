@@ -913,10 +913,18 @@ data/derived/q_cone_volumes/.
   invariant.  []  Exact values: mu(C_{A_2}) = 2 pi/3 = 6 V_2 (exact integration), and the
   formula gives mu(C_{A_3}) = 24 V_3 = zeta(3) (Monte Carlo 1.20243(31); C_{A_3} is the cone
   of Laplacians of K_4 and mu(C_{A_3}) = (1/6) of the integral of the Kirchhoff polynomial
-  of K_4 to the power -2 over the simplex, compare the Feynman period 6 zeta(3) of K_4
-  [REF?]).  Not found stated in the literature (search of 27 December 2026; the nearest are
-  van Woerden's and Moshchevitin's one-sided Euclidean inequality and the Euler
-  characteristic identity of Elbaz-Vincent--Gangl--Soule, arXiv:1001.0789, section 4.5).
+  of K_4 to the power -2 over the simplex, compare the Feynman period 6 zeta(3) of K_4:
+  Schnetz, arXiv:0801.2856, Example 2.3 (eq. (2.12), the Kirchhoff polynomial of K_4) and
+  Example 2.8 (P_3 = 6 zeta(3)), read by the literature agent on 28 December 2026; with
+  |det W| = 1 this gives mu(C_{A_3}) = zeta(3) independently of the mass formula).  Not found
+  stated in the literature (searches of 27 and 28 December 2026).  Nearest: F. Brown,
+  arXiv:2309.12753, Theorem 1.5 (integrals of canonical forms over perfect cones are finite),
+  section 15 (the form eta_g = iota_E(det M^(-(g+1)/2) dM), so mu(C) = (1/N) times the integral
+  of eta_n over C) and Remark 15.2 (the integral over a fundamental domain is a rational
+  multiple of zeta(3) zeta(5) ... zeta(2g-1)); Brown does not state the sum over classes or
+  use cone volumes to count forms.  Also van Woerden's and Moshchevitin's one-sided Euclidean
+  inequality and the Euler characteristic identity of Elbaz-Vincent--Gangl--Soule,
+  arXiv:1001.0789, section 4.5.
 * **Numerical** (analysis/q_cones/; forms found by LP on random lattices and classified by
   qfisom, recovering p_4, p_5, p_6 = 2, 3, 7; placing triangulations; exact radial
   integration and importance sampling; 2e7 samples per form in 20 replicates).
@@ -979,8 +987,9 @@ data/derived/q_cone_volumes/.
   classes, V_n/2 <= sum mu(C_P cap G)/|Aut(P)/{+-1}| <= #{P : C_P meets G} (4n)^N Gamma_n/N!.  []
   Comparison: Moshchevitin (arXiv:2607.04239, Theorem 1) proves E_n >= exp((1/2) n^2 log n -
   O(n^2)) for extreme forms (a stronger kind of form), with constant -(1/2) log(25 pi e) =
-  -2.68 in the O(n^2) (reading of the literature agent).  The bound here recovers his
-  exponent for perfect forms with a better n^2 constant (-1.77 or -1.70 with the Blichfeldt
+  -2.68 in the O(n^2) (reading of the literature agent).  Extreme forms are perfect, so the
+  exponent 1/2 for p_n is his; the bound here gives it by a different proof with a better
+  n^2 constant (-1.77 or -1.70 with the Blichfeldt
   or Kabatiansky--Levenshtein bound on gamma_n [REF?: not read]).  The forms it counts are
   dense: h(P) >= omega_n^(-2/n), about n/(2 pi e).  The method cannot give more than
   (1/2) n^2 log n: V_n/mu{AM/GM <= C} = e^((1/2 + o(1)) n^2 log n) for every fixed C (a set of
@@ -1054,3 +1063,134 @@ residue identity of section 10 (sum over the cones modulo units of vol{q in C : 
 * **Open.**  The limit kappa_3 against the census at larger D; single-orbit statements;
   m >= 4 (needs subconvexity for m prime; subfields obstruct for m composite); closed
   formulas for kappa_m.
+
+## 13. Perfect forms over Q: lattice volumes of the cones and the gap 1/2 <= c <= 5/4
+
+Question (28 December 2026): close the gap 1/2 <= c <= 5/4 of section 11, where
+log p_n ~ c n^2 log n.  Answer: the gap is not closed.  It is reduced to one invariant of the
+minimal vectors (the lattice volume nu, or kappa = nu/h^N below), whose total over all classes
+is now known up to a factor 2*4^N.  The value c = 3/4 holds exactly when kappa is
+e^(o(n^2 log n)) on the relevant forms, and the data for n <= 16 are consistent with that
+but do not decide it.  Work: four analyses (referee, numerics, theory, literature), checked
+here; script analysis/q_volume_mass.py, experiment code analysis/q_gap/, records
+data/derived/q_gap/.  Notation as in section 11; normalise det P = 1, so min P = h = h(P)
+<= gamma_n <= 4 n d_n with d_n = omega_n^(-2/n)/n -> 1/(2 pi e).
+
+* **Definition.**  Pi_P = conv(0, v v^T : v in Min P), a lattice polytope for the lattice Z^N
+  of integral symmetric matrices in the coordinates q_ij, i <= j (not the symmetric-tensor
+  lattice, which has index 2^n).  nu(P) = N! vol Pi_P, the sum of |det W| over the simplices of
+  any triangulation of C_P by its rays.  It is a positive integer and a class invariant
+  (X -> g X g^T preserves Z^N and has determinant +-1).  Since P[v] = h on Min P,
+  Pi_P = C_P cap {tr PQ <= h}.  kappa(P) = nu(P)/h^N depends only on the real configuration
+  P^(1/2) Min P / sqrt(h), and is unchanged when P is replaced by a superlattice with the same
+  minimal vectors (nu and h^N both scale by the index to the power n + 1).
+* **PROVED** (exact formula).  Let lambda(Q) = min of tr(AQ) over the Ryshkov polyhedron
+  {A : A[x] >= 1 for all x in Z^n \ 0}.  On C_P, lambda(Q) = tr(PQ)/h (C_P is the normal cone of
+  the polyhedron at its vertex P/h, Voronoi), so nu(P) = integral over C_P of e^(-lambda), and
+      sum over P mod GL_n(Z) of nu(P)/|Aut(P)/{+-1}| = integral over P_n/GL_n(Z) of e^(-lambda(Q)) dQ.
+* **PROVED** (Lemma A: every cone).  mu(C_P) >= (n/h)^N nu(P)/N!.  *Proof.*  det P = 1 and AM-GM
+  give {Q >= 0 : tr PQ <= n} inside {det Q <= 1}, so mu(C_P) >= vol(C_P cap {tr PQ <= n})
+  = (n/h)^N vol Pi_P.  []  (This is the upper-bound lemma of section 11 with |det W| replaced by
+  nu >= |det W|, without the Jensen step.)  Numerically it is within e^(0.15 N) to e^(0.30 N) of
+  mu for all forms with n <= 6.
+* **PROVED** (Lemma B: good part of every cone).  For G_d = {Q : h(Q^-1) >= d n} (invariant
+  under GL_n(Z) and scaling), mu(C_P cap G_d) <= d^(-N) nu(P)/N!.  *Proof.*  For Q in C_P,
+  tr(PQ)/h = lambda(Q) <= tr(Q^-1 Q)/m(Q^-1) = n/m(Q^-1).  For Q in G_d with det Q <= 1,
+  m(Q^-1) >= d n, so tr PQ <= h/d and Q lies in (1/d) Pi_P.  []
+* **PROVED** (theorem: mass formula for lattice volumes; given V_n and Siegel's mean value
+  theorem as in section 11).
+      (1/2) d_n^N <= sum_{[P]} nu(P)/|Aut(P)/{+-1}| / (N! V_n) <= (4 d_n)^N,
+  so log of the sum = (5/4) n^2 log n - 3.1000 n^2 + theta n^2 + (5/4) n log n + O(n) with
+  theta in [0, log 2].  *Proof.*  Upper: sum Lemma A with the mass formula and h <= 4 n d_n.
+  Lower: Lemma B with d = d_n; G_{d_n} carries at least V_n/2 (section 11, lower bound, steps
+  (i)-(ii)).  Equivalently: n det(Q)^(1/n)/gamma_n <= lambda(Q) everywhere and
+  lambda(Q) <= det(Q)^(1/n)/d_n on G_{d_n}, in the exact formula.  []  The n^2 coefficient
+  -3.1000 = -[(1 + log 2)/2 + (3/2 + log 2 pi)/4 + (1/2) log(2 pi e)] (numerically -3.0997,
+  -3.1004, -3.1000 at n = 30, 300, 10^4).  Check on the exact nu of all forms with n <= 6
+  (analysis/q_volume_mass.py): the sum divided by N! V_n is 8.0e-2, 1.2e-3, 2.3e-6, 5.0e-10,
+  1.1e-14 for n = 2, ..., 6, inside the bounds, dominated by D_4 (77%), D_5 (98%), E_6 (92%).
+* **PROVED** (reduction).  Let k+ = max of log kappa(P)/(n^2 log n) over the forms whose cone
+  meets G_{d_n}, and k- = min over all perfect forms.  Then
+      p_n >= (1/2) d_n^N N! V_n / max nu,       p_n <= 3^(n^2) N! V_n / min (n^N kappa),
+  so in the limit c lies in [3/4 - k+, 3/4 - k-].  Unconditionally kappa >= h^(-N) (nu >= 1) and
+  kappa <= Gamma_n((n+1)/2) (Pi_P lies in the PSD slice {tr PQ <= h}), so k- >= -1/2 and
+  k+ <= 1/4, which gives back [1/2, 5/4].  Both values are attained by some forms: A_n has
+  nu = 1 (kappa = h^(-N), but h is about 2, so its log kappa is only O(n^2)); Moshchevitin's
+  superlattices of A_n (reading of section 11) have the configuration of A_n, so
+  nu = p^(n+1) = e^((1/2 + o(1)) n^2 log n).  *Proof.*  Lemmas A and B with the mass formula, as
+  in section 11; |Aut| < 3^(n^2).  []  Consequently c = 3/4 if and only if (along the limit)
+  kappa = e^(o(n^2 log n)) for all forms and for the forms carrying the mass.
+* **PROVED** (Lemma E: Urysohn bound).  With s = |Min P|/2,
+  nu(P) <= N! 2^(-(N-n)/2) vol(B^N) (h sqrt(2 log(s+1))/E|g|)^N = (h sqrt(2 pi log(s+1)/e))^N
+  e^(O(n)), g a standard Gaussian vector in R^N.  *Proof.*  X -> P^(1/2) X P^(1/2) has
+  determinant 1 on Sym and sends v v^T to a matrix of Frobenius norm h; Lebesgue measure in
+  q_ij is 2^(-(N-n)/2) times Frobenius measure; Urysohn's inequality (vol K <= vol B times
+  (mean half-width)^N; Szarek, arXiv:quant-ph/0310061, Appendix A, and Aubrun--Szarek,
+  arXiv:quant-ph/0503221, section 2.1, with the Gaussian form, read by the literature agent);
+  E max of s + 1 centred Gaussians of variance <= h^2 is <= h sqrt(2 log(s+1)).  []  For one
+  simplex Hadamard's inequality gives |det W| <= 2^(-(N-n)/2) h^N.  So if the forms carrying
+  a share e^(-o(n^2 log n)) of mu(G_{d_n}) have s <= exp(n^beta), then c >= 3/4 - beta/4; in
+  particular c >= 3/4 if they have polynomially many minimal vectors, or if their cones can
+  be triangulated by e^(o(n^2 log n)) simplices.  Lemma E beats the PSD-slice cap only when
+  log(s+1) < 0.15 n, so with s < 2^n it gives nothing unconditionally.
+* **PROVED** (limits of these tools).
+  (a) Lemmas A, B, the slice cap, the theorem and Siegel are all consistent with c = 1/2 (in
+  principle the mass could sit on e^((1/2) n^2 log n) classes with kappa near Gamma_n), so
+  c > 1/2 needs information on the forms carrying the mass, for instance their number of
+  minimal vectors (by Lemma E, kappa near Gamma_n forces s >= exp(n^(1-o(1)))).
+  (b) The 60-degree condition on minimal vectors does not help: for large n there are codes
+  U in S^(n-1) with |<u,w>| <= 1/2 and |U| = e^(n/20) whose rank one hull satisfies
+  N! vol conv(0, u u^T) >= 400^(-(N-1)) Gamma_n((n+1)/2) (random code, an anticoncentration
+  bound P(g^T B g >= 0) >= 1/60 and a net argument; theory agent, proof in its report, checked
+  in outline here).  So Lemma E is sharp up to C^N for such codes.
+  (c) No route through min mu(C_P) can give c < 3/4 (the A_n cones), and lower bounds on nu
+  from integrality are only polynomial: the lattice points of Pi_P are 0 and the v v^T (an
+  integral PSD Q of rank r >= 2 has tr PQ >= r h/gamma_r > h), so nu >= iota (s - N + 1) with
+  iota = [Z^N : Z<v v^T>] >= h/2 (the order of P/h in the dual quotient), and Ehrhart-type
+  bounds stop at s - N + 1 < 2^n.
+* **PROVED** (strongly perfect forms; Cauchy--Binet).  If Min P is a spherical 4-design,
+  nu(P) >= (h/sqrt(2e))^N 2^(n/2): the frame operator of the unit rank one matrices is then a
+  multiple of the identity on Sym, so the D-optimal design value is N^(-N) and some N-subset
+  has det^2 >= N!/N^N.  This covers E_8 and the Leech lattice, and the Barnes--Wall lattices
+  (h = sqrt(n/2) -> infinity) given their design property [REF?: Venkov; checked numerically
+  here for E_8 and BW_16 only].  For these, kappa >= (2e)^(-N/2), that is the conjecture below.
+* **CONJECTURE** (quantitative perfection).  kappa(P) >= C^(-N) for every perfect form.  It
+  would give c <= 3/4 (by the reduction); it holds for A_n and Moshchevitin's forms (C = 2),
+  for the strongly perfect forms above, and for every form with exact nu computed here
+  (n <= 12; C = 1.94 suffices).  Together with "the forms carrying the mass have n^O(1) minimal vectors" it
+  would give log p_n ~ (3/4) n^2 log n.
+* **Numerical** (analysis/q_gap/, records in data/derived/q_gap/; not CERTIFIED records).
+  - n <= 7: exact nu for all forms with n <= 6 (agrees with the stored triangulations; E_6:
+    449,730) and for 31 of the 33 forms with n = 7 (Voronoi's algorithm from A_7 found 32;
+    E_7 did not finish); nu(E_7) = 8.67(9)e9, nu(E_8) = 2.20(3)e16 by importance sampling
+    (rough).  Simplicial forms: 17 of 33 for n = 7 (catalogue copy, literature agent), and
+    60.5% of the 2,237,251,040 forms for n = 9 (Dutour Sikiric--van Woerden arXiv:2508.20719,
+    Table 3).
+  - Mass-typical forms (P = the perfect form whose cone contains a Haar-random Gram matrix;
+    550 samples, n = 7..12, and 106 samples, n <= 16, from Hecke points): the mass sits on
+    E_7 and E_8 for n = 7, 8 (138/150 and 102/150 samples), on generic forms from n = 9 on.
+    log s/log n stays between 1.8 and 2.3 (s polynomial; 2^n = 4096 at n = 12); median s/N is
+    1.09 at n = 12 and 1.00 at n = 14, 16 (5 of 8 and 3 of 3 simplicial).  This supports the
+    hypothesis of the conditional lower bound c >= 3/4.
+  - Counting-typical forms (walks on the Voronoi graph confined to simplicial forms, 16 to
+    618 distinct forms per n = 7..12): (log nu - N log h)/N has median -0.42, -0.47, -0.55,
+    -0.56, -0.60, -0.64 for n = 7, ..., 12 (nu^(1/N) about e^0.05 while log h rises from 0.47 to
+    0.71).  The random-simplex value (N random unit vectors) is about -0.85.  Two readings fit
+    these data: convergence to a bounded value (quantitative perfection, c = 3/4) or a drift
+    like -0.9 log h (c near 5/4 if h of typical forms grows like a power of n).  Since
+    log h <= 0.8 here, n <= 16 cannot separate them.
+  - Calibration: with mu of typical simplicial forms (Monte Carlo), log(V_n/mu_typ) - log p_n
+    = 0.13 N, 0.18 N, 0.15 N for n = 7, 8, 9 (p_7, p_8, p_9 known), so p_n is about
+    V_n/mu_typ times e^(-(0.15 +- 0.03) N) in this range.
+* **Literature** (search of 28 December 2026, literature agent).  No conjectured value of c
+  was found: Bacher (arXiv:1704.02234, Theorem 1.1) proves e^(d^(1-eps)) < p_d < e^(d^(3+eps))
+  and suspects exponents between 1 and 2; Andreanov--Scardicchio (arXiv:1202.5673) conjecture
+  exp(A d^2), which the proved (1/2) n^2 log n lower bound rules out.  Moshchevitin
+  (arXiv:2610.07375, footnote 1) mentions an unverified claim that 5/2 can be lowered to 9/4;
+  the 5/4 of section 11 is stronger.  The list of the 10916 forms with n = 8 is on hosts
+  blocked from this sandbox (Magdeburg, RWTH Aachen).
+* **Open.**  Quantitative perfection (or a family of perfect forms with h >= n^alpha and
+  kappa -> 0 exponentially; such a family must have its normalised minimal vectors in an
+  exponentially flat ellipsoid, for instance near a P-orthogonal splitting); the number of
+  minimal vectors of the forms carrying the mass; the n = 8 list (needs the blocked hosts) to
+  test counting-typical forms exactly.
